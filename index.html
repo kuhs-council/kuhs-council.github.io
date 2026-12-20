@@ -585,7 +585,7 @@ const bureaus=[
  ["홍보소통국","카드뉴스·포스터·영상 등 홍보물을 만들고, 익명 소리함과 공식 홍보대사를 운영합니다."],
  ["재정사무국","학생회비를 투명하게 관리하고, 학생회비 사용 가이드북 제작과 상권 제휴를 맡습니다."]];
 $('bureaus').innerHTML=bureaus.map(([n,d])=>`<div class="bureau"><span class="pill">${esc(n)}</span><p>${esc(d)}</p></div>`).join('');
-const org=[["권리복지국",1],["문화기획국",2],["재정사무국",1],["학업지원국",1],["홍보소통국",1]];
+const org=[["권리복지국",1],["문화기획국",1],["재정사무국",1],["학업지원국",1],["홍보소통국",1]];
 $('org').innerHTML=org.map(([n,c])=>`<div class="org-col"><span class="onode hd">${n}장</span>${('<span class="onode">'+n+'원</span>').repeat(c)}</div>`).join('');
 
 const now=new Date();
