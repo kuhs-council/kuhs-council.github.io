@@ -443,7 +443,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
         <li><i>5</i><b>논의 종결</b></li>
         <li><i>6</i><b>표결</b></li>
       </ol>
-      <p class="note">회의진행세칙 제31조. 표결은 기명이 원칙이며, 특별한 규정이 없으면 재적 과반수 출석과 출석 과반수 찬성으로 의결합니다.</p>
+      <p class="note"><a href="docs/meeting-rules.pdf">회의진행세칙</a> 제31조·제32조·제51조. 표결은 기명이 원칙이며, 특별한 규정이 없으면 재적 과반수 출석과 출석 과반수 찬성으로 의결합니다.</p>
     </div>
   </div>
 </section>
@@ -638,20 +638,20 @@ const ext='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const lk=(u,t)=>u?`<a class="doc" href="${esc(u)}" rel="noopener">${t}${ext}</a>`:'<span class="na">준비 중</span>';
 const logHtml=b=>b.drive?`<div class="log live"><h3>${esc(b.rec)}</h3><p class="note">회의안과 속기록은 운영위원회 드라이브의 원본으로 연결됩니다.</p><table><thead><tr><th>회의</th><th class="dc">일자</th><th>회의안</th><th>속기록</th></tr></thead><tbody>${[...meetings].reverse().map(m=>`<tr><td><b>${esc(m.n)}</b><small class="md">${esc(m.d)}</small></td><td class="dc">${esc(m.d)}</td><td>${lk(m.plan,'보기')}</td><td>${lk(m.min,'보기')}</td></tr>`).join('')}</tbody></table><a class="maplink allm" href="${esc(b.drive)}" rel="noopener">운영위원회 드라이브 전체 보기${ext}</a></div>`:`<div class="log"><h3>${esc(b.rec)}</h3><p class="note">기록이 공개되면 이 표에 날짜와 안건, 결과가 정리됩니다. 아래는 표시 형식입니다.</p><table><thead><tr><th>차수</th><th>날짜</th><th>주요 안건</th><th>결과</th></tr></thead><tbody><tr><td>제1차</td><td>공개 예정</td><td>—</td><td>—</td></tr></tbody></table></div>`;
 const bodies=[
- {name:"운영위원회",lead:"학생대표자회의가 권한을 위임한 상설 의결기구입니다.",
-  facts:[["구성","학생회장단, 각 학부·과·반 학생회장단"],["의장","보건과학대학 학생회장"],["정기회의","매주 1회 (학생회실)"],["임시회의","의장 또는 위원 5분의 1, 회원 20명 연서로 소집"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
-  powers:["집행위원회 관련 사항","특별기구 인준 요청","선거관리위원회 구성","재정 관련 사항","회칙 개정안·세칙안 발의","대외 협의 동의","학생대표자회의 소집 요구"],
-  cite:"학생회칙 제80조–제99조",rec:"운영위원회 회의록",drive:"https://drive.google.com/drive/folders/18kp_q0h_ion6yMdL-y-lMkRU4i-6Bpwf"},
- {name:"학생대표자회의",lead:"학생총회 다음의 최고의결기구로, 매 학기 1회 열립니다.",
-  facts:[["대의원","학생회장단, 학부·과·반 학생회장단과 학년 대표, 동아리 회장"],["의장","보건과학대학 학생회장"],["자료집","회의 3일 전까지 배포"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
-  powers:["집행위원회 예산안·결산 승인","회칙 개정, 세칙 제정·개정","감사","징계","특별기구 인준","학생회장단 사퇴 허가·탄핵"],
-  cite:"학생회칙 제48조–제79조",rec:"학생대표자회의 회의록"},
- {name:"예·결산특별위원회",lead:"학생회비 예산안과 결산을 심의하는 특별위원회입니다.",
-  facts:[["위원장","운영위원회 인준 후 학생대표자회의 사후 인준"],["상반기","4·1분기 결산, 2·3분기 예산안"],["하반기","2·3분기 결산, 4·1분기 예산안"],["제출","개의 2일 전까지 예산안·결산 제출"],["부결 시","학생대표자회의에서 다시 심의"]],
-  powers:["학생회비 사용 기구 예산안·결산 심의·인준","학부·과·반 학생회 예산안·결산 심의","집행위원회 예산안·결산 사전 심의","결과를 학생대표자회의에 보고"],
-  cite:"학생회칙 제60조, 제168조",rec:"예·결산 심의 결과"}];
+ {name:"운영위원회",lead:"학생대표자회의가 일정 권한을 위임한 상설 의결기구입니다.",
+  facts:[["구성","학생회장·부학생회장, 각 학부·과·반 학생회장·부학생회장"],["의장","보건과학대학 학생회장"],["정기회의","매주 1회, 학생회실"],["임시회의","의장 요구, 재적 위원 5분의 1 이상 또는 회원 20명 이상 연서로 소집"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
+  powers:["집행위원장·집행위원 인준","학생회장단·집행위원회 사업 보고 심의","특별기구 인준안 상정","선거관리위원회 구성","예·결산특별위원회 구성","회칙 개정안·세칙안 발의","대외 협의 동의","학생대표자회의 소집 요구"],
+  cite:"학생회칙 제80조–제99조",href:"docs/bylaws-261009.pdf",rec:"운영위원회 회의록",drive:"https://drive.google.com/drive/folders/18kp_q0h_ion6yMdL-y-lMkRU4i-6Bpwf"},
+ {name:"학생대표자회의",lead:"학생총회 다음의 최고의결기구로, 매 학기 1회 정기회의를 엽니다.",
+  facts:[["대의원","학생회장단, 학부·과·반 학생회장·부학생회장, 학년·학번 대표 3인, 동아리 회장"],["의장","보건과학대학 학생회장"],["소집 공고","개의 5일 전까지"],["자료집","정기회의 개의 3일 전까지 배포"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
+  powers:["집행위원회 예산안·결산 승인","예·결산특별위원회에서 부결된 예산안·결산 심의","회칙 개정, 세칙 제정·개정·폐지","감사","징계","특별기구 인준·재인준","학생회장단 사퇴 허가, 탄핵안 부의"],
+  cite:"학생회칙 제48조–제79조",href:"docs/bylaws-261009.pdf",rec:"학생대표자회의 회의록"},
+ {name:"예·결산특별위원회",lead:"학생대표자회의 산하에서 학생회비 예산안과 결산을 심의하는 특별위원회입니다.",
+  facts:[["구성","매 학기 개강일 3일 전까지 운영위원회가 구성"],["위원","학생회장단, 산하기구·특별기구 파견 위원(각 최대 2명)"],["위원장","학생회장단 중 운영위원회가 선출"],["인준","다음 학생대표자회의 정기회의에서 사후 인준"],["상반기","작년 4분기·올해 1분기 결산, 2·3분기 예산안"],["하반기","2·3분기 결산, 4분기·다음 해 1분기 예산안"],["활동 기간","개강일부터 30일 이내 종료"]],
+  powers:["학생회비 사용 기구 예산안·결산 심의·인준","학부·과·반 학생회 예산안·결산 심의·인준","집행위원회 예산안·결산 사전 심의","부결 시 권고문 발송","결과를 학생대표자회의에 보고"],
+  cite:"학생회칙 제60조·제168조, 예·결산특별위원회 운영세칙",href:"docs/budget-committee-rules-260530.pdf",rec:"예·결산 심의 결과"}];
 const drawBody=i=>{const b=bodies[i];$('bodyTitle').textContent=b.name;
- $('body').innerHTML=`<div class="bgrid"><div class="bcard"><p class="lead2">${esc(b.lead)}</p><dl class="facts">${b.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="powers">${b.powers.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="cite">${esc(b.cite)}</p></div>${logHtml(b)}</div>`;
+ $('body').innerHTML=`<div class="bgrid"><div class="bcard"><p class="lead2">${esc(b.lead)}</p><dl class="facts">${b.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="powers">${b.powers.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="cite">${b.href?`<a href="${esc(b.href)}">${esc(b.cite)}</a>`:esc(b.cite)}</p></div>${logHtml(b)}</div>`;
  document.querySelectorAll('.bodies button').forEach(x=>{const on=x.dataset.b==String(i);x.setAttribute('aria-selected',on);x.setAttribute('aria-pressed',on)})};
 document.querySelectorAll('.bodies button').forEach(x=>x.addEventListener('click',()=>drawBody(+x.dataset.b)));
 drawBody(0);
