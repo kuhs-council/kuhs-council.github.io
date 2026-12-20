@@ -605,7 +605,7 @@ const route=()=>{const h=location.hash.slice(1);const pg=pages.includes(h)?h:'ho
  document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('on',el.dataset.page===pg));
  document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
- const t=document.querySelector(`[data-page="${pg}"] h2, [data-page="${pg}"] h1`);document.title=(pg==='home'?'':(t?t.textContent+' · ':''))+'보건과학대학 학생회 ON:溫'};
+ const t=document.querySelector(`[data-page="${pg}"] h2, [data-page="${pg}"] h1`);document.title=(pg==='home'?'':(t?t.textContent+' · ':''))+'고려대학교 보건과학대학 학생회'};
 addEventListener('hashchange',route);
 route();
 }
