@@ -148,6 +148,7 @@ dd{margin:0}
 .docs .ph{background:#f6e3cf}
 .docs b{font-weight:500}
 .docs .meta{font-size:13px;color:var(--mute);grid-column:2}
+.docs li.more{display:block;border:0;padding:14px 4px 0;font-size:13.5px;color:var(--mute)}
 .docs button,.docs .soon,.docs .go{grid-row:1/3;grid-column:3;font:inherit;font-size:14px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;white-space:nowrap;cursor:pointer}
 .docs .go{display:grid;place-items:center;text-decoration:none}
 .docs .soon{border-color:var(--line);color:var(--mute);cursor:default;display:grid;place-items:center}
@@ -584,21 +585,21 @@ drawEv('all');
  else n.remove()}
 
 const docs=[
- ...Object.entries(sets).map(([k,s])=>({c:"카드뉴스",t:s.t,m:`${s.by}${s.d?' · '+s.d:''} · ${s.n}장`,k})),
- {c:"회의록",t:"운영위원회 회의안·속기록",m:"매주 갱신",href:"#council"},
+ ...Object.entries(sets).map(([k,s])=>({c:"카드뉴스",t:s.t,m:`${s.by}${s.d?' · '+s.d:''} · ${s.n}장`,k,dt:s.d?+s.d.replace(/\D/g,'').replace(/^(\d{4})(\d)(\d{1,2})$/,'$10$2$3').replace(/^(\d{6})(\d)$/,'$10$2'):0})),
+ {c:"회의록",t:"운영위원회 회의안·속기록",m:"매주 갱신",href:"#council",dt:20261216},
  {c:"회의록",t:"학생대표자회의 회의록",m:"공개 예정"},
  {c:"예·결산",t:"2026년 학생회비 예·결산 보고",m:"공개 예정"},
  {c:"사업 보고",t:"국서별 사업 결과 보고서",m:"공개 예정"},
- {c:"회칙·규정",t:"보건과학대학 학생회칙",m:"2026. 10. 9. 일부개정 · PDF",href:"docs/bylaws-261009.pdf"},
- {c:"회칙·규정",t:"선거시행세칙",m:"세칙 제1호 · 2026. 5. 30. 전부개정 · PDF",href:"docs/election-rules-260530.pdf"},
- {c:"회칙·규정",t:"재정운용세칙",m:"세칙 제3호 · 2025. 10. 26. 전부개정 · PDF",href:"docs/finance-rules-251026.pdf"},
+ {c:"회칙·규정",t:"보건과학대학 학생회칙",m:"2026. 10. 9. 일부개정 · PDF",href:"docs/bylaws-261009.pdf",dt:20261009},
+ {c:"회칙·규정",t:"선거시행세칙",m:"세칙 제1호 · 2026. 5. 30. 전부개정 · PDF",href:"docs/election-rules-260530.pdf",dt:20260530},
+ {c:"회칙·규정",t:"재정운용세칙",m:"세칙 제3호 · 2025. 10. 26. 전부개정 · PDF",href:"docs/finance-rules-251026.pdf",dt:20251026},
  {c:"회칙·규정",t:"사무처리세칙",m:"세칙 제4호 · PDF",href:"docs/office-rules.pdf"},
  {c:"회칙·규정",t:"회의진행세칙",m:"PDF",href:"docs/meeting-rules.pdf"},
- {c:"회칙·규정",t:"예·결산특별위원회 운영세칙",m:"2026. 5. 30. 전부개정 · PDF",href:"docs/budget-committee-rules-260530.pdf"}];
+ {c:"회칙·규정",t:"예·결산특별위원회 운영세칙",m:"2026. 5. 30. 전부개정 · PDF",href:"docs/budget-committee-rules-260530.pdf",dt:20260530}];
 const cats=["전체",...new Set(docs.map(d=>d.c))];
 let cat="전체";
 const drawCats=()=>{$('cats').innerHTML=cats.map((c,i)=>`<button id="cat-${i}" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<em>${(c==='전체'?docs:docs.filter(d=>d.c===c)).filter(d=>d.k||d.href).length}</em></button>`).join('')};
-const drawDocs=()=>{const k=$('q').value.trim();const list=docs.filter(d=>(cat==='전체'||d.c===cat)&&(!k||d.t.includes(k)));$('docs').innerHTML=list.length?list.map(d=>`<li>${d.k?`<img src="cards/${d.k}-1.jpg" alt="" loading="lazy">`:'<span class="ph"></span>'}<b>${esc(d.t)}</b><span class="meta">${esc(d.c)} · ${esc(d.m)}</span>${d.k?`<button data-open="${d.k}">열람</button>`:d.href?`<a class="go" href="${d.href}">열람</a>`:'<span class="soon">준비 중</span>'}</li>`).join(''):'<li class="empty">검색 결과가 없습니다.</li>'};
+const drawDocs=()=>{const k=$('q').value.trim();let list=docs.filter(d=>(cat==='전체'||d.c===cat)&&(!k||d.t.includes(k)));const recent=cat==='전체'&&!k&&list.length>6;if(recent)list=[...list].sort((a,b)=>(b.dt||0)-(a.dt||0)).slice(0,6);$('docs').innerHTML=list.length?list.map(d=>`<li>${d.k?`<img src="cards/${d.k}-1.jpg" alt="" loading="lazy">`:'<span class="ph"></span>'}<b>${esc(d.t)}</b><span class="meta">${esc(d.c)} · ${esc(d.m)}</span>${d.k?`<button data-open="${d.k}">열람</button>`:d.href?`<a class="go" href="${d.href}">열람</a>`:'<span class="soon">준비 중</span>'}</li>`).join('')+(recent?'<li class="more">최근 자료 6건을 보여 드립니다. 왼쪽 분류를 누르거나 검색하면 모든 자료를 볼 수 있습니다.</li>':''):'<li class="empty">검색 결과가 없습니다.</li>'};
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawCats();drawDocs()});
 $('q').addEventListener('input',drawDocs);
 drawCats();drawDocs();
