@@ -677,7 +677,7 @@ const route=()=>{const h=location.hash.slice(1);const pg=pages.includes(h)?h:'ho
  const t=document.querySelector(`[data-page="${pg}"] h2, [data-page="${pg}"] h1`);document.title=(pg==='home'?'':(t?t.textContent+' · ':''))+'고려대학교 보건과학대학 학생회'};
 /* ---------- 익명 건의함 ---------- */
 // 학생회 구글 계정에서 Apps Script를 배포한 뒤 웹앱 URL을 아래에 넣으면 건의함이 열립니다.
-const SUGGEST_API='';
+const SUGGEST_API='https://script.google.com/macros/s/AKfycbzaK6B7d4-XRq1mYdu8mgxgU2i0UpqOIWC0CIygixQKUtP3a5qiVnrb82XOhdmJjBP2EA/exec';
 (()=>{const $=id=>document.getElementById(id);const cats=['학사·학업','시설·환경','복지·행사','학생회 운영','기타'];let cat=cats[0],token='';
  const step=n=>{['sgOff','sgVerify','sgWrite','sgDone'].forEach(id=>$(id).hidden=id!==n)};
  if(!SUGGEST_API){step('sgOff');return}
