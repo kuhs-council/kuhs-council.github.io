@@ -166,6 +166,19 @@ dd{margin:0}
 .bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
 .bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
 .bcard .lead2{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.5;margin-bottom:16px}
+.org{margin-top:16px;display:flex;flex-direction:column;align-items:center}
+.org .lead2{align-self:flex-start}
+.on{display:block;text-align:center;padding:12px 14px;border-radius:14px;font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line)}
+.on.dk{background:var(--ink);color:#fff4e6;border-color:var(--ink);min-width:150px}
+.on.mid{background:var(--peach);border-color:var(--peach);min-width:150px}
+.on.hd{background:#fbe6d8;border-color:#f3d3bf}
+.org-top{display:flex;gap:12px;position:relative}
+.org-v{width:0;height:24px;border-left:1.5px solid #d9c1a6}
+.org-cols{--g:12px;align-self:stretch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);position:relative;padding-top:24px}
+.org-cols::before{content:"";position:absolute;top:0;left:calc((100% - 4*var(--g))/10);right:calc((100% - 4*var(--g))/10);border-top:1.5px solid #d9c1a6}
+.org-col{position:relative;display:flex;flex-direction:column;gap:8px}
+.org-col::before{content:"";position:absolute;top:-24px;left:50%;height:24px;border-left:1.5px solid #d9c1a6}
+@media(max-width:780px){.org-v.b{height:16px;border:0}.org-cols{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}.org-cols::before,.org-col::before{display:none}.on{font-size:14px;padding:10px}}
 .facts{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin:0;font-size:15px;line-height:1.55}
 .facts dt,.facts dd{padding:10px 0;border-top:1px solid rgba(230,210,184,.45);margin:0}
 .facts dt:first-of-type,.facts dt:first-of-type+dd{border-top:0}
@@ -251,7 +264,7 @@ dialog::backdrop{background:rgba(40,24,16,.72)}
 .vclose:focus-visible{outline:3px solid var(--peach)}
 .slides{overflow:hidden;border-radius:var(--r);background:var(--cream);touch-action:pan-y}
 /* Apple-style continuous corners */
-.sq,.slides,.card,.box,.notice,.leaders div,.bureau,.bcard,.steps-wrap,.flow li,.log,.big div,.area,.acts4 div,.search,.cats button{-webkit-mask-box-image:url(assets/squircle.svg) 30 / 30px stretch;mask-border:url(assets/squircle.svg) 30 fill / 30px stretch}
+.sq,.slides,.card,.box,.notice,.leaders div,.bureau,.bcard,.steps-wrap,.flow li,.log,.big div,.area,.acts4 div,.on,.search,.cats button{-webkit-mask-box-image:url(assets/squircle.svg) 30 / 30px stretch;mask-border:url(assets/squircle.svg) 30 fill / 30px stretch}
 .slides:focus,.slides:focus-visible,dialog:focus,dialog:focus-visible{outline:none}
 .track{display:flex;transition:transform .3s ease}
 .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;user-select:none;-webkit-user-drag:none}
@@ -396,6 +409,14 @@ footer .logos{flex-direction:column;align-items:flex-start}
     <div class="head"><h2>학생회 소개</h2></div>
     <div class="leaders"><div><small>학생회장</small><b>송태양</b></div><div><small>부학생회장</small><b>오탁연</b></div></div>
     <div class="bureaus" id="bureaus"></div>
+    <div class="bcard org">
+      <p class="lead2">학생회 편제</p>
+      <div class="org-top"><span class="on dk">학생회장</span><span class="on dk">부학생회장</span></div>
+      <div class="org-v"></div>
+      <span class="on mid">집행위원장</span>
+      <div class="org-v b"></div>
+      <div class="org-cols" id="org"></div>
+    </div>
   </div>
 </section>
 
@@ -550,7 +571,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 
 const sets={
- recruit:{t:"2026 집행위원 리크루팅",by:"집행위원장실",d:"2026. 12. 19.",n:4},
+ recruit:{t:"2026 집행위원 리크루팅",by:"집행위원장실",d:"2026. 12. 19.",n:5},
  night:{t:"2026년 2학기 강의실 야간 개방",by:"학업지원국",d:"2026. 12. 10.",n:4},
  snack:{t:"2026년 2학기 기말고사 간식행사",by:"권리복지국",d:"2026. 12. 10.",n:3},
  speech:{t:"제18대 학생회 당선사",by:"학생회장단",d:"",n:3}};
@@ -564,6 +585,8 @@ const bureaus=[
  ["홍보소통국","카드뉴스·포스터·영상 등 홍보물을 만들고, 익명 소리함과 공식 홍보대사를 운영합니다."],
  ["재정사무국","학생회비를 투명하게 관리하고, 학생회비 사용 가이드북 제작과 상권 제휴를 맡습니다."]];
 $('bureaus').innerHTML=bureaus.map(([n,d])=>`<div class="bureau"><span class="pill">${esc(n)}</span><p>${esc(d)}</p></div>`).join('');
+const org=[["권리복지국",1],["문화기획국",2],["재정사무국",1],["학업지원국",1],["홍보소통국",1]];
+$('org').innerHTML=org.map(([n,c])=>`<div class="org-col"><span class="on hd">${n}장</span>${('<span class="on">'+n+'원</span>').repeat(c)}</div>`).join('');
 
 const now=new Date();
 const at=s=>{const [y,m,d,h=0,mi=0]=s.split(/[-T:]/).map(Number);return new Date(y,m-1,d,h,mi)};
