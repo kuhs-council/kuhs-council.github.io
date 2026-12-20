@@ -245,6 +245,7 @@ dialog::backdrop{background:rgba(40,24,16,.72)}
 .vclose{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:26px;border-radius:50%;color:#fff}
 .vclose:focus-visible{outline:3px solid var(--peach)}
 .slides{overflow:hidden;border-radius:var(--r);background:var(--cream);touch-action:pan-y}
+.slides:focus,.slides:focus-visible,dialog:focus,dialog:focus-visible{outline:none}
 .track{display:flex;transition:transform .3s ease}
 .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;user-select:none;-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
@@ -586,7 +587,7 @@ const dlg=$('viewer'),sl=$('slides'),tr=$('track');
 let idx=0,cur=[];
 const upd=()=>{tr.style.transform=`translateX(${-idx*100}%)`;$('vcount').textContent=`${idx+1} / ${cur.length}`;$('vprev').disabled=idx===0;$('vnext').disabled=idx===cur.length-1};
 const go=i=>{idx=Math.max(0,Math.min(cur.length-1,i));upd()};
-const open=k=>{if(!sets[k])return;cur=imgs(k);idx=0;$('vtitle').textContent=sets[k].t;tr.innerHTML=cur.map((s,i)=>`<img src="${s}" alt="${esc(sets[k].t)} ${i+1}장" draggable="false">`).join('');upd();document.documentElement.classList.add('lock');try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}sl.focus()};
+const open=k=>{if(!sets[k])return;cur=imgs(k);idx=0;$('vtitle').textContent=sets[k].t;tr.innerHTML=cur.map((s,i)=>`<img src="${s}" alt="${esc(sets[k].t)} ${i+1}장" draggable="false">`).join('');upd();document.documentElement.classList.add('lock');try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}sl.focus({preventScroll:true,focusVisible:false})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
 $('vclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
