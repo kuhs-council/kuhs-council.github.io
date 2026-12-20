@@ -297,6 +297,29 @@ footer .lock.hs{font-size:9px}
 footer .logos{flex-direction:column;align-items:flex-start}
 
 
+.sg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.sg{grid-template-columns:1fr}}
+.sg-step{display:flex;flex-direction:column;gap:10px}
+.sg-step[hidden]{display:none}
+.sg-t{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.5;display:flex;align-items:center;gap:10px}
+.sg-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--peach);font-size:14px}
+.sg-ok{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75)}
+.sg-l{font-size:14px;font-weight:500;color:var(--mute);margin-top:6px}
+.sg input,.sg textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;box-sizing:border-box}
+.sg textarea{resize:vertical;min-height:160px;line-height:1.6}
+.sg input:focus,.sg textarea:focus{outline:2px solid var(--peach-2);outline-offset:1px;border-color:transparent}
+.sg-row{display:flex;gap:8px}.sg-row input{flex:1;min-width:0}
+.sg-cats{display:flex;flex-wrap:wrap;gap:8px}
+.sg-cats button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.sg-cats button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff4e6}
+.sg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.sg-msg{min-height:1.4em;margin:0;font-size:14px;color:#9a4a2a}
+.sg-msg.ok{color:var(--mute)}
+.sg-list{list-style:none;margin:12px 0 0;padding:0}
+.sg-list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(230,210,184,.45);font-size:14.5px;line-height:1.55}
+.sg-list li:first-child{border-top:0}
+.sg-list b{font-weight:500;color:var(--mute);font-size:14px}
+.sg button[disabled]{opacity:.55;cursor:default}
 .menu{display:none}
 @media(max-width:780px){
  nav .in{flex-wrap:wrap;gap:0;padding:8px 16px}
@@ -329,6 +352,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
       <a href="#council">의결기구</a>
       <a href="#manifesto">매니페스토</a>
       <a href="#ambassador">홍보대사</a>
+      <a href="#suggest">건의함</a>
     </div>
   </div>
 </nav>
@@ -456,13 +480,53 @@ footer .logos{flex-direction:column;align-items:flex-start}
   </div>
 </section>
 
+<section class="band" data-page="suggest">
+  <div class="in">
+    <div class="rule">권리복지국</div>
+    <div class="head"><h2>익명 건의함</h2><p>보건과학대학 학우라면 누구나 익명으로 건의를 남길 수 있습니다.</p></div>
+    <div class="sg">
+      <div class="box sg-main">
+        <div id="sgOff" class="sg-step" hidden><b class="sg-t">건의함 준비 중</b><p class="note">곧 열립니다. 그동안은 인스타그램 @koreaunivhs_on 또는 이메일 koreaunivhs.on@gmail.com으로 보내 주세요.</p></div>
+        <form id="sgVerify" class="sg-step" novalidate>
+          <b class="sg-t"><span class="sg-n">1</span>학번 확인</b>
+          <p class="note">학번은 보건과학대학 학우인지 확인하는 데만 쓰이고, 건의 내용과 함께 저장되지 않습니다.</p>
+          <label class="sg-l" for="sgSid">학번</label>
+          <div class="sg-row"><input id="sgSid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예: 2024123456" required><button class="btn solid" type="submit">확인</button></div>
+          <p class="sg-msg" id="sgVmsg" role="status" aria-live="polite"></p>
+        </form>
+        <form id="sgWrite" class="sg-step" hidden novalidate>
+          <b class="sg-t"><span class="sg-n">2</span>건의 작성 <span class="sg-ok">인증 완료</span></b>
+          <label class="sg-l" for="sgCat">분류</label>
+          <div class="sg-cats" id="sgCat" role="radiogroup" aria-label="분류"></div>
+          <label class="sg-l" for="sgTitle">제목 <span class="note">(선택)</span></label>
+          <input id="sgTitle" maxlength="80" autocomplete="off">
+          <label class="sg-l" for="sgBody">내용</label>
+          <textarea id="sgBody" rows="7" maxlength="2000" required></textarea>
+          <div class="sg-foot"><span class="note" id="sgCount">0 / 2000</span><button class="btn solid" type="submit">익명으로 보내기</button></div>
+          <p class="sg-msg" id="sgWmsg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="sgDone" class="sg-step" hidden><b class="sg-t">건의가 접수되었습니다.</b><p class="note">소중한 의견 감사합니다. 학생회가 검토 후 답변이 필요한 내용은 공지로 안내합니다.</p><button class="btn" type="button" id="sgMore">하나 더 남기기</button></div>
+      </div>
+      <div class="box sg-side">
+        <b class="sg-t">이렇게 운영됩니다</b>
+        <ul class="sg-list">
+          <li><b>익명 보장</b><span>건의에는 학번이나 이름이 남지 않습니다.</span></li>
+          <li><b>학우 확인</b><span>행정실에서 받은 보건과학대학 학번 명단과 대조합니다.</span></li>
+          <li><b>도배 방지</b><span>한 사람당 하루 3건까지 남길 수 있습니다.</span></li>
+          <li><b>검토</b><span>권리복지국이 모든 건의를 읽고 담당 국서와 함께 처리합니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="band">
   <div class="in">
     <div>
       <b class="fhead"><span class="lock on"><img src="assets/on.png" alt="ON:溫 로고"><span><b>고려대학교 보건과학대학</b><b>제18대 학생회 [ON:溫]</b></span></span></b><div class="logos"><a class="lock hs" href="https://chs.korea.ac.kr/main/main.html" rel="noopener" title="고려대학교 보건과학대학 홈페이지"><img src="assets/shield.png" alt="보건과학대학 방패 로고"><span><b>고려대학교 보건과학대학</b><small>Korea University<br>College of Health Science</small></span></a></div>
       <p class="chslink"><a class="maplink" href="https://chs.korea.ac.kr/main/main.html" rel="noopener">보건과학대학 홈페이지 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></p>
     </div>
-    <div><b>바로가기</b><ul><li><a href="#about">학생회 소개</a></li><li><a href="#events">단과대학 행사</a></li><li><a href="#archive">자료집 공개</a></li><li><a href="#council">의결기구</a></li><li><a href="#manifesto">매니페스토</a></li><li><a href="#ambassador">홍보대사</a></li></ul></div>
+    <div><b>바로가기</b><ul><li><a href="#about">학생회 소개</a></li><li><a href="#events">단과대학 행사</a></li><li><a href="#archive">자료집 공개</a></li><li><a href="#council">의결기구</a></li><li><a href="#manifesto">매니페스토</a></li><li><a href="#ambassador">홍보대사</a></li><li><a href="#suggest">건의함</a></li></ul></div>
     <div><b>찾아오는 길</b><ul><li><strong>보건과학대학</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">고려대학교 서울캠퍼스 하나과학관 B동</a></li><li style="margin-top:8px"><strong>학생회실</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">하나과학관 B동 B101호</a></li><li style="margin-top:8px"><a class="maplink" href="https://naver.me/GJZYf3tJ" rel="noopener">지도에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></li></ul></div>
     <div><b>소통 창구</b><ul><li><strong>인스타그램</strong><br><a href="https://www.instagram.com/koreaunivhs_on/" rel="noopener">@koreaunivhs_on</a></li><li style="margin-top:8px"><strong>이메일</strong><br><a href="mailto:koreaunivhs.on@gmail.com">koreaunivhs.on@gmail.com</a></li></ul></div>
   </div>
@@ -604,13 +668,32 @@ sl.addEventListener('pointerdown',e=>{sx=e.clientX});
 sl.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)go(idx+(d<0?1:-1));else if(e.pointerType==='mouse'){const r=sl.getBoundingClientRect();go(idx+(e.clientX>r.left+r.width/2?1:-1))}});
 sl.addEventListener('pointercancel',()=>{sx=null});
 
-const pages=['home','about','events','archive','council','manifesto','ambassador'];
+const pages=['home','about','events','archive','council','manifesto','ambassador','suggest'];
 const route=()=>{const h=location.hash.slice(1);const pg=pages.includes(h)?h:'home';
  document.body.classList.toggle('home',pg==='home');
  document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('on',el.dataset.page===pg));
  document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
  const t=document.querySelector(`[data-page="${pg}"] h2, [data-page="${pg}"] h1`);document.title=(pg==='home'?'':(t?t.textContent+' · ':''))+'고려대학교 보건과학대학 학생회'};
+/* ---------- 익명 건의함 ---------- */
+// 학생회 구글 계정에서 Apps Script를 배포한 뒤 웹앱 URL을 아래에 넣으면 건의함이 열립니다.
+const SUGGEST_API='';
+(()=>{const $=id=>document.getElementById(id);const cats=['학사·학업','시설·환경','복지·행사','학생회 운영','기타'];let cat=cats[0],token='';
+ const step=n=>{['sgOff','sgVerify','sgWrite','sgDone'].forEach(id=>$(id).hidden=id!==n)};
+ if(!SUGGEST_API){step('sgOff');return}
+ step('sgVerify');
+ $('sgCat').innerHTML=cats.map(c=>`<button type="button" role="radio" aria-checked="${c===cat}">${c}</button>`).join('');
+ $('sgCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$('sgCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+ const call=async d=>{const r=await fetch(SUGGEST_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()};
+ const busy=(f,on)=>f.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='확인 중…'}else if(b.dataset.t)b.textContent=b.dataset.t});
+ $('sgSid').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+ $('sgVerify').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,sid=$('sgSid').value.trim();if(sid.length<7){$('sgVmsg').textContent='학번을 정확히 입력해 주세요.';return}
+  busy(f,true);$('sgVmsg').textContent='';try{const r=await call({action:'verify',sid});if(r.ok){token=r.token;$('sgSid').value='';step('sgWrite');$('sgBody').focus()}else $('sgVmsg').textContent=r.error||'확인하지 못했습니다.'}catch(_){$('sgVmsg').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
+ $('sgBody').addEventListener('input',e=>{$('sgCount').textContent=e.target.value.length+' / 2000'});
+ $('sgWrite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,content=$('sgBody').value.trim();if(content.length<5){$('sgWmsg').textContent='내용을 5자 이상 적어 주세요.';return}
+  busy(f,true);$('sgWmsg').textContent='';try{const r=await call({action:'submit',token,category:cat,title:$('sgTitle').value.trim(),content});if(r.ok){$('sgTitle').value='';$('sgBody').value='';$('sgCount').textContent='0 / 2000';step('sgDone')}else{$('sgWmsg').textContent=r.error||'보내지 못했습니다.';if(r.expired){token='';setTimeout(()=>step('sgVerify'),1500)}}}catch(_){$('sgWmsg').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
+ $('sgMore').addEventListener('click',()=>{step('sgWrite');$('sgBody').focus()});
+})();
 addEventListener('hashchange',route);
 route();
 }
