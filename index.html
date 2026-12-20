@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보건과학대학 학생회 ON:溫</title>
+<meta name="claude:search" content="고려대학교 보건과학대학 제18대 학생회 ON:溫의 홈페이지 초안입니다. 학생회 소개와 당선사, 단과대학 행사, 카드뉴스와 자료집, 의결기구(운영위원회, 학생대표자회의, 예·결산특별위원회), 매니페스토 위원회, 공식 홍보대사 활동을 메뉴별 페이지로 나눠 볼 수 있습니다. 크림과 복숭아빛 그라데이션, 진갈색 성곡 세리프 제목과 애플 산돌고딕 본문을 쓴 카드뉴스 톤의 대학 학생회 웹사이트입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=%E6%BA%AB&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sungkok-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Sungkok Serif";src:url(fonts/sungkok-serif.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"KorU";src:url(fonts/koru-b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"KorU";src:url(fonts/koru-m.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard ON";src:url(fonts/pretendard-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard ON";src:url(fonts/pretendard-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard ON";src:url(fonts/pretendard-700.woff2) format("woff2");font-weight:600 900;font-display:swap}
+:root{color-scheme:light;
+--ink:#4a3020;--mute:#7d6350;--cream:#fcf3df;--peach:#f6c9ae;--peach-2:#f3b48f;--wine:#7a1424;
+--r:18px;--card:#fcf8f3;--line:#eee2d3;
+--mesh:radial-gradient(60% 50% at 8% 0%,#f8d3bf 0%,transparent 70%),radial-gradient(50% 60% at 100% 100%,#f9dcc8 0%,transparent 70%),radial-gradient(60% 60% at 90% 10%,#fbe9c4 0%,transparent 70%),#fcf3df;
+--serif:"Sungkok Serif","Noto Serif KR","Nanum Myeongjo",serif;
+--sans:"Pretendard ON","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;font-synthesis:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700}
+h3{font-size:20px}
+p{margin:0}
+.band{background:transparent;padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.note{font-size:13px;color:var(--mute)}
+.rule{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-family:var(--serif);font-size:15px;font-weight:600}
+.rule::before{content:"";flex:1;height:1px;background:var(--ink);opacity:.7}
+h2{font-size:clamp(28px,4vw,40px);display:flex;align-items:center;gap:14px}
+h2::before{content:"";width:9px;align-self:stretch;background:var(--peach);flex:none}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;margin-bottom:28px}
+.head p{color:var(--mute);text-align:right;margin-left:auto}
+@media(min-width:900px){.head p{white-space:nowrap}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,34px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:#fff8ec}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--peach-2);outline-offset:2px}
+.pill{display:inline-block;background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px -2px rgba(185,113,74,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:5px 16px;font-weight:700;font-size:15px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;font-weight:500}
+.links a:hover{background:#fbe3d3}
+
+
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(70vh,600px)}
+.hero small{font-family:var(--serif);font-size:clamp(16px,2vw,20px);font-weight:500}
+.hero h1{font-size:clamp(44px,7vw,76px);margin-top:8px}
+.slogan{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);margin-top:18px;font-weight:600}
+.lead{max-width:520px;margin-top:14px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.mark{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.mark .disc{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0 0%,#fbeed4 55%,#f6dcb8 100%);box-shadow:0 30px 80px -30px #c8703f88,inset 0 0 0 2px #e9cf9e}
+.mark img{position:absolute;inset:17%;width:66%;height:66%;object-fit:contain}
+@media(max-width:780px){.hero .in{grid-template-columns:1fr;min-height:0}.mark{max-width:260px;order:-1}}
+.hero .in.notice{display:flex;min-height:0;gap:10px 18px}
+.notice{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:rgba(255,253,248,.62);border-radius:var(--r);padding:14px 18px}
+.notice .tag{background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px -2px rgba(185,113,74,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.notice b{font-family:var(--serif);font-size:18px}
+.notice .d{color:var(--mute);font-size:15px}
+.notice a{margin-left:auto}
+@media(max-width:600px){.notice a{margin-left:0}}
+
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px)}
+.speech .sig{margin-top:18px;font-family:var(--serif);font-weight:600}
+.promises{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.promises li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.promises b{font-family:var(--serif);background:#fbe3d3;border-radius:999px;padding:0 12px;font-size:15px;line-height:28px}
+.leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.leaders div{background:var(--ink);color:#fff4e6;border-radius:var(--r);padding:18px 20px}
+.leaders small{display:block;font-size:13px;opacity:.8}
+.leaders b{font-family:var(--serif);font-size:24px}
+.bureaus{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.bureau{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.bureau p{font-size:15px;color:var(--mute);margin-top:8px;padding-inline:8px}
+.depts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.depts span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff4e6}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .cover{all:unset;cursor:pointer;display:block;aspect-ratio:1;overflow:hidden;position:relative}
+.card .cover img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.card .cover:hover img{transform:scale(1.03)}
+.card .cover span{position:absolute;right:12px;bottom:12px;background:rgba(74,48,32,.85);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
+.card .cover:focus-visible{outline:3px solid var(--peach-2);outline-offset:-3px}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.st{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px -2px rgba(185,113,74,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);white-space:nowrap}
+.st.past{background:var(--line);color:var(--mute)}
+.st.soon{background:linear-gradient(180deg,#fff,rgba(255,250,244,.8));color:var(--ink);border-color:var(--peach);box-shadow:inset 0 1px 0 #fff,0 2px 8px -2px rgba(185,113,74,.14)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+dt{font-weight:700}
+dd{margin:0}
+.card dl{grid-template-columns:5em minmax(0,1fr);gap:0 12px;font-size:14.5px;line-height:1.55}
+.card dt,.card dd{padding:9px 0;border-top:1px solid rgba(230,210,184,.45)}
+.card dt:first-of-type,.card dt:first-of-type+dd{border-top:0;padding-top:2px}
+.card dt{font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.card .acts .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.card .cover img{transition:none}}
+
+.arch{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cats button{font:inherit;text-align:left;min-height:48px;padding:0 16px;border-radius:var(--r);border:0;background:transparent;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500}
+.cats button[aria-pressed=true]{background:var(--ink);color:#fff4e6}
+.cats em{font-style:normal;font-size:13px;opacity:.75}
+.search{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 18px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;color:var(--ink);margin-bottom:12px}
+.search:focus{outline:none;border-color:var(--ink)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.docs img,.docs .ph{width:56px;height:70px;object-fit:cover;border-radius:8px;grid-row:1/3}
+.docs .ph{background:#f6e3cf}
+.docs b{font-weight:500}
+.docs .meta{font-size:13px;color:var(--mute);grid-column:2}
+.docs button,.docs .soon,.docs .go{grid-row:1/3;grid-column:3;font:inherit;font-size:14px;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;white-space:nowrap;cursor:pointer}
+.docs .go{display:grid;place-items:center;text-decoration:none}
+.docs .soon{border-color:var(--line);color:var(--mute);cursor:default;display:grid;place-items:center}
+.empty{padding:28px 4px;color:var(--mute)}
+@media(max-width:760px){.arch{grid-template-columns:1fr}.cats{flex-direction:row;overflow-x:auto}.cats button{flex:none;border:1.5px solid var(--line)}}
+
+.dark{background:var(--ink);color:#fbeee0}
+.dark .rule::before{background:#fbeee0}
+.dark h2::before{background:var(--peach-2)}
+.dark .head p,.dark .note{color:#e3c9b4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.bodies{margin-bottom:18px}
+.bodies button{font-weight:700}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+.bcard .lead2{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.5;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:5.5em minmax(0,1fr);margin:0;font-size:15px;line-height:1.55}
+.facts dt,.facts dd{padding:10px 0;border-top:1px solid rgba(230,210,184,.45);margin:0}
+.facts dt:first-of-type,.facts dt:first-of-type+dd{border-top:0}
+.facts dt{font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap}
+.powers{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.powers span{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,250,244,.7));border:1px solid rgba(230,210,184,.6);box-shadow:inset 0 1px 0 #fff,0 1px 4px -1px rgba(185,113,74,.12);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--mute)}
+.cite{font-size:13px;color:var(--mute);margin-top:14px}
+.steps-wrap{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+.steps-wrap h3{font-size:18px;margin-bottom:14px}
+.flow{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.flow li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;line-height:1.3}
+.flow i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;line-height:1}
+.flow b{font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.bgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.log{border:1.5px dashed var(--line);border-radius:var(--r);padding:22px}
+.log h3{margin-bottom:6px}
+.log table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.log th,.log td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+.log th{font-size:13px;color:var(--mute);font-weight:500}
+.log td{color:var(--mute)}
+.log.live{border-style:solid;background:#fff}
+.log.live td{color:var(--ink);border-bottom-color:rgba(230,210,184,.45)}
+.log.live td b{font-weight:700}
+.log a.doc{display:inline-flex;align-items:center;gap:4px;font-weight:700;text-decoration:none;padding:3px 12px;border-radius:999px;background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px -2px rgba(185,113,74,.18);font-size:13.5px;white-space:nowrap}
+.log a.doc:hover{background:var(--peach)}
+.xi{width:13px;height:13px;flex:none}
+.log .md{display:none}
+.log.live td{white-space:nowrap}
+@media(max-width:600px){.log .dc{display:none}.log .md{display:block;font-size:12.5px;color:var(--mute)}.log.live th,.log.live td{padding:10px 4px}}
+.log .na{font-size:13px;color:var(--mute)}
+.log .allm{margin-top:14px;font-size:14px;text-decoration:none}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+.big b{display:block;font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.1}
+
+.big span{font-size:14px;color:var(--mute)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.area h3{font-family:var(--sans);font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.area h3::before{content:"";width:6px;height:18px;background:var(--peach)}
+.area h3 em{font-style:normal;font-weight:500;font-size:14px;color:var(--mute);margin-left:auto}
+.area ol{list-style:none;margin:0;padding:0;display:grid}
+.area li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start}
+.area li b{font-weight:700;font-size:15px}
+.area li p{grid-column:1;font-size:14px;color:var(--mute);line-height:1.55}
+.area li .st{grid-row:1/3;grid-column:2;align-self:center}
+@media(max-width:480px){.big div{padding:12px}}
+
+.amb{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:stretch}
+.shield{display:grid;place-items:center;gap:16px;text-align:center}
+.shield img{width:min(190px,55%)}
+.shield b{font-family:var(--serif);font-size:20px}
+.acts4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.acts4 div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.acts4 b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:2px}
+.acts4 span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.amb{grid-template-columns:1fr}}
+@media(max-width:480px){.acts4{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
+footer strong{font-weight:700}
+footer .logos{display:flex;align-items:center;gap:14px}
+footer .in>div>b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:6px}
+footer p,footer li{font-size:14px;line-height:1.9}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{text-decoration:none}.maplink{font-weight:700;display:inline-flex;align-items:center;gap:5px}.maplink svg{width:15px;height:15px;flex:none}footer a:hover{text-decoration:underline}
+.copy{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--ink);font-family:var(--serif);font-size:14px;text-align:center}
+@media(max-width:900px){footer .in{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .in{grid-template-columns:1fr}}
+
+dialog{border:0;padding:12px 0;background:transparent;max-width:min(560px,94vw,calc((100vh - 150px)*.8));max-width:min(560px,94vw,calc((100dvh - 150px)*.8));max-height:100vh;width:100%;max-height:100dvh;overflow:auto;overscroll-behavior:contain;margin:auto}
+html.lock,html.lock body{overflow:hidden}
+dialog::backdrop{background:rgba(40,24,16,.72)}
+.vtop{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:10px;gap:10px}
+.vtop b{font-family:var(--serif);font-size:18px}
+.vclose{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:26px;border-radius:50%;color:#fff}
+.vclose:focus-visible{outline:3px solid var(--peach)}
+.slides{overflow:hidden;border-radius:var(--r);background:var(--cream);touch-action:pan-y}
+.track{display:flex;transition:transform .3s ease}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;user-select:none;-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+.vnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;color:#fff}
+.vnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.vnav button:disabled{opacity:.35;cursor:default}
+
+[data-page]{display:none}
+[data-page].on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tiles a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:rgba(255,253,248,.62);border-radius:var(--r);padding:22px 24px;min-height:120px;box-shadow:0 10px 40px -24px #b9714a66;transition:transform .2s}
+.tiles a:hover{transform:translateY(-2px)}
+.tiles b{font-family:var(--sans);font-size:21px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:12px}
+.tiles b::before{content:"";width:7px;height:22px;background:var(--peach)}
+.tiles span{color:var(--mute);font-size:15px}
+.tiles b::after{content:"→";margin-left:auto;font-family:var(--sans);font-size:18px}
+.links a[aria-current=page]{background:var(--ink);color:#fff4e6}
+@media (prefers-reduced-motion:reduce){.tiles a{transition:none}}
+body.home{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),url(assets/bg.jpg) center top/cover no-repeat #fff}
+body.home nav{background:rgba(255,251,244,.8)}
+body.home footer{border-top-color:#ead9bf}
+
+.lock{display:inline-flex;align-items:center;gap:.7em;text-decoration:none}
+.lock>span{display:flex;flex-direction:column;line-height:1.3}
+.lock b{font-family:var(--serif);font-weight:400;white-space:nowrap}
+.lock.on{color:#7b4f1b}
+.lock.on img{width:3.2em;height:3.2em;flex:none}
+.lock.hs{color:#851927}
+.lock.hs{gap:.5em;align-items:stretch}
+.lock.hs img{height:4.1em;width:auto;flex:none;object-fit:contain}
+.lock.hs>span{justify-content:center}
+.lock.hs b{font-size:1.3em;font-family:"KorU",var(--sans);font-weight:700;line-height:1.1}
+.lock.hs small{font-family:"KorU",var(--sans);font-weight:500;font-size:1.13em;line-height:1.08;color:#851927;margin-top:.12em}
+.brand .lock,footer .lock.on{font-size:10.5px}
+.brand .lock>span,footer .lock.on>span{line-height:1.25}
+.brand .lock.on img,footer .lock.on img{width:38px;height:38px}
+.hero .lock{font-size:16px;margin-bottom:6px}
+footer .logos{flex-wrap:wrap;gap:18px 32px}
+footer .copyrow{position:relative;max-width:1240px;margin:0 auto}footer .copyrow .credit{position:absolute;right:0;bottom:2px}
+footer .credit{display:inline-block;position:relative;font-family:var(--sans);font-size:10.5px;color:var(--mute);opacity:.55;vertical-align:middle}
+footer .credit summary{cursor:pointer;list-style:none}footer .credit summary::-webkit-details-marker{display:none}
+footer .credit[open]{opacity:1}footer .credit span{position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--mute);box-shadow:0 6px 20px -8px rgba(185,113,74,.3)}
+footer .chslink{margin:12px 0 0}
+footer .lock.hs{font-size:9px}
+footer .logos{flex-direction:column;align-items:flex-start}
+
+
+.menu{display:none}
+@media(max-width:780px){
+ nav .in{flex-wrap:wrap;gap:0;padding:8px 16px}
+ .menu{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;border:0;border-radius:var(--r);background:transparent;color:var(--ink);cursor:pointer}
+ .menu path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}
+ nav.open .menu .l1{transform:translateY(5px) rotate(45deg)}nav.open .menu .l2{opacity:0}nav.open .menu .l3{transform:translateY(-5px) rotate(-45deg)}
+ .links{display:none;width:100%;margin:6px 0 4px;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+ nav.open .links{display:grid}
+ .links a{text-align:center;padding:12px 8px;border-radius:var(--r);background:rgba(252,240,230,.6)}
+ .mark{max-width:180px}
+ .head p{font-size:14px}
+ .tiles a{min-height:0;padding:18px 20px}
+ .cats{flex-wrap:wrap;overflow:visible}
+ .shield img{width:min(130px,45%)}
+ .facts{grid-template-columns:4.6em minmax(0,1fr);font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){.menu path{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#home" aria-label="메인으로"><span class="lock on"><img src="assets/on.png" alt="ON:溫 로고"><span><b>고려대학교 보건과학대학</b><b>제18대 학생회 [ON:溫]</b></span></span></a>
+    <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+    <div class="links" id="navLinks">
+      <a href="#about">학생회 소개</a>
+      <a href="#events">행사</a>
+      <a href="#archive">자료집</a>
+      <a href="#council">의결기구</a>
+      <a href="#manifesto">매니페스토</a>
+      <a href="#ambassador">홍보대사</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" data-page="home">
+  <div class="in">
+    <div>
+      <h1>ON:溫</h1>
+      <p class="slogan">“우리의 온기로, 변화를 ON”</p>
+      <div class="cta">
+        <a class="btn solid" href="#events">행사 보기</a>
+        <a class="btn" href="#manifesto">공약 이행 현황</a>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true"><div class="disc"></div><img src="assets/on-mark.png" alt=""></div>
+  </div>
+  <div class="in notice" id="notice"></div>
+</header>
+
+<section class="band" data-page="home">
+  <div class="in">
+    <div class="rule">바로가기</div>
+    <div class="tiles">
+      <a href="#about"><b>학생회 소개</b><span>학생회장단 및 국서 편제</span></a>
+      <a href="#events"><b>단과대학 행사</b><span>진행 중인 행사와 지난 행사, 카드뉴스</span></a>
+      <a href="#archive"><b>자료집 공개</b><span>카드뉴스, 회의록, 예·결산 보고</span></a>
+      <a href="#council"><b>의결기구</b><span>운영위원회 · 학생대표자회의 · 예·결산특별위원회</span></a>
+      <a href="#manifesto"><b>매니페스토 위원회</b><span>5개 분야 15개 공약 점검</span></a>
+      <a href="#ambassador"><b>공식 홍보대사</b><span>보건과학대학을 알리는 얼굴</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-page="about">
+  <div class="in">
+    <div class="rule">학생회장단</div>
+    <div class="head"><h2>학생회 소개</h2></div>
+    <div class="leaders"><div><small>학생회장</small><b>송태양</b></div><div><small>부학생회장</small><b>오탁연</b></div></div>
+    <div class="bureaus" id="bureaus"></div>
+  </div>
+</section>
+
+<section class="band" data-page="events">
+  <div class="in">
+    <div class="rule">행사 안내</div>
+    <div class="head"><h2>단과대학 행사</h2>
+      <div class="tabs" role="group" aria-label="행사 필터">
+        <button id="ev-all" data-f="all" aria-pressed="true">전체</button>
+        <button id="ev-now" data-f="now" aria-pressed="false">진행 중·예정</button>
+        <button id="ev-past" data-f="past" aria-pressed="false">지난 행사</button>
+      </div>
+    </div>
+    <div class="ev" id="ev"></div>
+  </div>
+</section>
+
+<section class="band" data-page="archive">
+  <div class="in">
+    <div class="rule">자료 공개</div>
+    <div class="head"><h2>자료집 공개</h2><p>카드뉴스, 회의록, 예·결산 보고를 누구나 볼 수 있도록 공개합니다.</p></div>
+    <div class="arch">
+      <div class="cats" id="cats" role="group" aria-label="자료 분류"></div>
+      <div>
+        <input class="search" id="q" type="search" placeholder="자료 이름으로 검색" aria-label="자료 검색">
+        <ul class="docs" id="docs"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-page="council">
+  <div class="in">
+    <div class="rule">의결기구</div>
+    <div class="head"><h2 id="bodyTitle">운영위원회</h2><p>세 의결기구에서 학생회의 주요 사안을 심의하고 의결합니다.</p></div>
+    <div class="tabs bodies" role="tablist" aria-label="의결기구">
+      <button id="bd-0" role="tab" data-b="0" aria-selected="true" aria-pressed="true">운영위원회</button>
+      <button id="bd-1" role="tab" data-b="1" aria-selected="false" aria-pressed="false">학생대표자회의</button>
+      <button id="bd-2" role="tab" data-b="2" aria-selected="false" aria-pressed="false">예·결산특별위원회</button>
+    </div>
+    <div id="body"></div>
+    <div class="steps-wrap">
+      <h3>안건은 이렇게 처리됩니다</h3>
+      <ol class="flow">
+        <li><i>1</i><b>안건 상정</b></li>
+        <li><i>2</i><b>제안 설명</b></li>
+        <li><i>3</i><b>질의 및 답변</b></li>
+        <li><i>4</i><b>찬반 토론</b></li>
+        <li><i>5</i><b>논의 종결</b></li>
+        <li><i>6</i><b>표결</b></li>
+      </ol>
+      <p class="note">회의진행세칙 제31조. 표결은 기명이 원칙이며, 특별한 규정이 없으면 재적 과반수 출석과 출석 과반수 찬성으로 의결합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-page="manifesto">
+  <div class="in">
+    <div class="rule">매니페스토 위원회</div>
+    <div class="head"><h2>매니페스토 위원회</h2><p>정책자료집의 공약을 분야별로 정리하고 이행 여부를 점검합니다.</p></div>
+    <div class="big" id="big"></div>
+    <div class="areas" id="areas"></div>
+      </div>
+</section>
+
+<section class="band" data-page="ambassador">
+  <div class="in">
+    <div class="rule">홍보소통국</div>
+    <div class="amb">
+      <div class="shield box">
+        <img src="assets/shield.png" alt="보건과학대학 방패 로고">
+        <b>보건과학대학 공식 홍보대사</b>
+        <span class="pill">기획 중</span>
+      </div>
+      <div>
+        <h2>공식 홍보대사 활동</h2>
+        <p style="margin-top:14px;max-width:620px">홍보소통국이 보건과학대학 공식 홍보대사를 기획하고 운영할 예정입니다. 보건과학대학의 얼굴로서 대내외에 단과대학을 알리게 됩니다.</p>
+        <div class="acts4">
+          <div><b>학과 소개</b><span>4개 학부의 전공과 진로를 재학생의 시선으로 소개합니다.</span></div>
+          <div><b>SNS 콘텐츠</b><span>카드뉴스와 영상을 만들어 공식 채널에 올립니다.</span></div>
+          <div><b>고교 방문</b><span>홍보대사가 직접 고등학교를 방문해 보건과학대학을 소개합니다.</span></div>
+          <div><b>행사 지원</b><span>단과대학 주요 행사를 함께 진행합니다.</span></div>
+        </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div>
+      <div class="logos"><span class="lock on"><img src="assets/on.png" alt="ON:溫 로고"><span><b>고려대학교 보건과학대학</b><b>제18대 학생회 [ON:溫]</b></span></span><a class="lock hs" href="https://chs.korea.ac.kr/main/main.html" rel="noopener" title="고려대학교 보건과학대학 홈페이지"><img src="assets/shield.png" alt="보건과학대학 방패 로고"><span><b>고려대학교 보건과학대학</b><small>Korea University<br>College of Health Science</small></span></a></div>
+      <p class="chslink"><a class="maplink" href="https://chs.korea.ac.kr/main/main.html" rel="noopener">보건과학대학 홈페이지 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></p>
+    </div>
+    <div><b>바로가기</b><ul><li><a href="#about">학생회 소개</a></li><li><a href="#events">단과대학 행사</a></li><li><a href="#archive">자료집 공개</a></li><li><a href="#council">의결기구</a></li><li><a href="#manifesto">매니페스토</a></li><li><a href="#ambassador">홍보대사</a></li></ul></div>
+    <div><b>찾아오는 길</b><ul><li><strong>보건과학대학</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">고려대학교 서울캠퍼스 하나과학관 B동</a></li><li style="margin-top:8px"><strong>학생회실</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">하나과학관 B동 B101호</a></li><li style="margin-top:8px"><a class="maplink" href="https://naver.me/GJZYf3tJ" rel="noopener">지도에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></li></ul></div>
+    <div><b>소통 창구</b><ul><li><strong>인스타그램</strong><br><a href="https://www.instagram.com/koreaunivhs_on/" rel="noopener">@koreaunivhs_on</a></li><li style="margin-top:8px"><strong>이메일</strong><br><a href="mailto:koreaunivhs.on@gmail.com">koreaunivhs.on@gmail.com</a></li></ul></div>
+  </div>
+  <div class="copyrow"><p class="copy">고려대학교 보건과학대학 제18대 학생회 [ON:溫]</p><details class="credit"><summary>Credits</summary><span>글꼴: KMU 성곡(국민대학교, CC BY-ND)</span></details></div>
+</footer>
+
+<dialog id="viewer" aria-label="카드뉴스 보기">
+  <div class="vtop"><b id="vtitle"></b><button class="vclose" id="vclose" aria-label="닫기">×</button></div>
+  <div class="slides" id="slides" tabindex="0"><div class="track" id="track"></div></div>
+  <div class="vnav"><button id="vprev" aria-label="이전 장">‹</button><span id="vcount"></span><button id="vnext" aria-label="다음 장">›</button></div>
+</dialog>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const sets={
+ recruit:{t:"2026 집행위원 리크루팅",by:"집행위원장실",d:"2026. 12. 19.",n:4},
+ night:{t:"2026년 2학기 강의실 야간 개방",by:"학업지원국",d:"2026. 12. 10.",n:4},
+ snack:{t:"2026년 2학기 기말고사 간식행사",by:"권리복지국",d:"2026. 12. 10.",n:3},
+ speech:{t:"제18대 학생회 당선사",by:"학생회장단",d:"",n:3}};
+const imgs=k=>Array.from({length:sets[k].n},(_,i)=>`cards/${k}-${i+1}.jpg`);
+
+const bureaus=[
+ ["집행위원장실","집행위원회를 이끌고 집행위원 모집과 국서 운영을 총괄합니다."],
+ ["문화기획국","연합 단과대 체육대회와 소모임·동아리 지원, 보과대 굿즈 제작 등 학우가 함께 즐기는 문화 행사를 기획합니다."],
+ ["권리복지국","하나과학관 환경 개선과 시험 기간 간식행사 등 학우의 권리와 복지를 위한 사업을 맡습니다."],
+ ["학업지원국","학습환경 개선과 학업 역량 증진을 위해 연합 학술제, 스터디 지원, 진로·진학 연계 사업을 기획합니다."],
+ ["홍보소통국","카드뉴스·포스터·영상 등 홍보물을 만들고, 익명 소리함과 공식 홍보대사를 운영합니다."],
+ ["재정사무국","학생회비를 투명하게 관리하고, 학생회비 사용 가이드북 제작과 상권 제휴를 맡습니다."]];
+$('bureaus').innerHTML=bureaus.map(([n,d])=>`<div class="bureau"><span class="pill">${esc(n)}</span><p>${esc(d)}</p></div>`).join('');
+
+const now=new Date();
+const at=s=>{const [y,m,d,h=0,mi=0]=s.split(/[-T:]/).map(Number);return new Date(y,m-1,d,h,mi)};
+const events=[
+ {k:"recruit",t:"집행위원 리크루팅",by:"집행위원장실",start:"2026-12-19",end:"2026-12-24T23:59",
+  info:[["서류 지원","12/19 (토) – 12/21 (월) 18:00"],["면접","12/22 (화) – 12/23 (수)"],["최종 발표","12/24 (목)"],["모집 국서","학업지원국 · 홍보소통국"],["대상","보건과학대학 재·휴학생"]],
+  link:["지원 구글폼","https://m.site.naver.com/2mHeE"],close:"2026-12-21T18:00"},
+ {k:"night",t:"강의실 야간 개방",by:"학업지원국",start:"2026-12-10",end:"2026-12-18T23:59",
+  info:[["기간","12/10 (목) – 12/18 (금)"],["강의실","21:00 – 익일 06:00 · 하나과학관 B127, B128호"],["스터디룸","21:00 – 23:00 · B134 – B139호"],["대상","보건과학대학 학우 누구나"]],
+  link:["민원 오픈채팅","https://m.site.naver.com/2mLV6"]},
+ {k:"snack",t:"기말고사 간식행사",by:"권리복지국",start:"2026-12-10",end:"2026-12-10T23:59",
+  info:[["일시","12/10 (목) 18:00 – 소진 시까지"],["장소","하나과학관 B101호 학생회실"],["메뉴","버거킹 통새우 와퍼 세트 20개 · 서브웨이 이탈리안 BMT 20개"],["유의","학생증(모바일 또는 실물) 지참, 선착순 대면 배부"]]}];
+const stat=e=>now>at(e.end)?"past":now<at(e.start)?"soon":"now";
+const label={now:"진행 중",soon:"예정",past:"종료"};
+const drawEv=f=>{$('ev').innerHTML=events.filter(e=>f==='all'||(f==='past'?stat(e)==='past':stat(e)!=='past')).map(e=>{const s=stat(e);return `<article class="card"><button class="cover" data-open="${e.k}" aria-label="${esc(e.t)} 카드뉴스 보기"><img src="cards/${e.k}-1.jpg" alt="" loading="lazy"><span>카드뉴스 ${sets[e.k].n}장</span></button><div class="body"><div class="top"><span>${esc(e.by)}</span><span class="st ${s==='past'?'past':s==='soon'?'soon':''}">${label[s]}</span></div><h3>${esc(e.t)}</h3><dl>${e.info.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="acts"><button class="btn" data-open="${e.k}">카드뉴스 보기</button>${e.link&&s!=='past'?`<a class="btn solid" href="${esc(e.link[1])}" rel="noopener">${esc(e.link[0])}</a>`:''}</div></div></article>`}).join('')||'<p class="empty">해당하는 행사가 없습니다.</p>'};
+document.querySelectorAll('.tabs button[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEv(b.dataset.f)}));
+drawEv('all');
+
+{const live=events.find(e=>stat(e)!=='past');const n=$('notice');
+ if(live){const c=live.close&&at(live.close);const open=c&&now<c;
+  const left=open?Math.ceil((c-now)/36e5):0;
+  n.innerHTML=`<span class="tag">${label[stat(live)]}</span><b>${esc(live.t)}</b><span class="d">${esc(live.info[0][0])} ${esc(live.info[0][1])}${open?` · 마감까지 ${left>=24?Math.floor(left/24)+'일 '+(left%24)+'시간':left+'시간'}`:''}</span>${live.link&&(!c||open)?`<a class="btn solid" href="${esc(live.link[1])}" rel="noopener">${esc(live.link[0])}</a>`:''}`}
+ else n.remove()}
+
+const docs=[
+ ...Object.entries(sets).map(([k,s])=>({c:"카드뉴스",t:s.t,m:`${s.by}${s.d?' · '+s.d:''} · ${s.n}장`,k})),
+ {c:"회의록",t:"운영위원회 회의안·속기록",m:"매주 갱신",href:"#council"},
+ {c:"회의록",t:"학생대표자회의 회의록",m:"공개 예정"},
+ {c:"예·결산",t:"2026년 학생회비 예·결산 보고",m:"공개 예정"},
+ {c:"사업 보고",t:"국서별 사업 결과 보고서",m:"공개 예정"},
+ {c:"회칙·규정",t:"보건과학대학 학생회칙",m:"공개 예정"}];
+const cats=["전체",...new Set(docs.map(d=>d.c))];
+let cat="전체";
+const drawCats=()=>{$('cats').innerHTML=cats.map((c,i)=>`<button id="cat-${i}" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<em>${(c==='전체'?docs:docs.filter(d=>d.c===c)).filter(d=>d.k||d.href).length}</em></button>`).join('')};
+const drawDocs=()=>{const k=$('q').value.trim();const list=docs.filter(d=>(cat==='전체'||d.c===cat)&&(!k||d.t.includes(k)));$('docs').innerHTML=list.length?list.map(d=>`<li>${d.k?`<img src="cards/${d.k}-1.jpg" alt="" loading="lazy">`:'<span class="ph"></span>'}<b>${esc(d.t)}</b><span class="meta">${esc(d.c)} · ${esc(d.m)}</span>${d.k?`<button data-open="${d.k}">열람</button>`:d.href?`<a class="go" href="${d.href}">열람</a>`:'<span class="soon">준비 중</span>'}</li>`).join(''):'<li class="empty">검색 결과가 없습니다.</li>'};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawCats();drawDocs()});
+$('q').addEventListener('input',drawDocs);
+drawCats();drawDocs();
+
+const areas=[
+ {a:"문화·기획",items:[
+  ["연합 단과대 체육대회","경기 참여자뿐 아니라 모든 학우가 함께 즐기는 보건과학대학 대표 행사를 만듭니다."],
+  ["소모임·동아리 활동 장려 및 지원 확대","작은 소모임에서 시작해 학부와 학번을 넘어 함께 활동하는 보건과학대학을 만듭니다."],
+  ["보과대 굿즈 제작 및 상징물 공모전","학우들이 직접 만들고 쓰는 상징으로 보건과학대학의 정체성과 소속감을 높입니다."]]},
+ {a:"권리·복지",items:[
+  ["하나과학관 환경 개선 사업","작은 불편부터 하나씩 해결해 학우들이 매일 쓰는 하나과학관을 더 쾌적하게 만듭니다."],
+  ["하나과학관 냉난방 부분 개별화 및 가동 연장","공간과 시간에 구애받지 않고 쾌적한 환경에서 공부할 수 있게 합니다."],
+  ["학장–학생 정례 소통간담회","학우들의 목소리가 학교 운영에 직접 전달되고 실제 개선으로 이어지게 합니다."],
+  ["외국인 학우 교류 활성화","외국인 학우가 대학 생활에 어려움 없이 적응하고 함께 어울릴 수 있게 돕습니다."]]},
+ {a:"홍보·소통",items:[
+  ["보건과학대학 공식 홍보대사","보건과학대학을 꾸준히 알릴 수 있는 공식 홍보 체계를 만듭니다."],
+  ["매니페스토 위원회 설치","선거에서의 약속이 임기 중에도 지켜지도록 독립적인 공약 점검 체계를 마련합니다."],
+  ["하나과학관 학생 자유 게시판 설치 확대","학우들이 자유롭게 의견을 나누고 활동을 알릴 수 있는 열린 소통 공간을 넓힙니다."]]},
+ {a:"학업·지원",items:[
+  ["기업·대학원–학부 참여형 연계 프로그램","학우들이 연구실과 산업 현장을 직접 경험할 기회를 넓힙니다."],
+  ["보건과학대학 연합 학술제","4개 학부의 전공이 하나로 어우러지는 학술 교류의 장을 엽니다."],
+  ["보건과학대학 연구실 정보망 구축","흩어진 연구실 정보를 한데 모아 관심 분야 연구에 쉽게 다가가게 합니다."]]},
+ {a:"재정·사무",items:[
+  ["학생회비 사용 가이드북 제작 및 배포","학생회비가 어디에 어떻게 쓰이는지 누구나 이해하기 쉬운 안내서를 만듭니다."],
+  ["수요 기반 안암 상권 제휴","학우들이 실제로 이용하고 혜택을 체감할 수 있는 제휴를 맺습니다."]]}];
+const total=areas.reduce((n,x)=>n+x.items.length,0);
+$('big').innerHTML=[[total+'개','공약'],[areas.length+'개','분야']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+$('areas').innerHTML=areas.map(x=>`<div class="area"><h3>${esc(x.a)}<em>${x.items.length}개</em></h3><ol>${x.items.map(([t,d])=>`<li><b>${esc(t)}</b><p>${esc(d)}</p><span class="st soon">점검 전</span></li>`).join('')}</ol></div>`).join('');
+
+// MEETINGS:START (운영위원회 드라이브에서 매주 갱신)
+const meetings=[
+ {n:"제1차 정기회의",d:"2026. 12. 10.",plan:"https://drive.google.com/file/d/1chVh-5Qp8I7ycLdS0ZsEcjeoV1X6Jr-X/view",min:"https://drive.google.com/file/d/1l_q4bTegNQnSoAF8HSu5o8FoQPaHJhKo/view"},
+ {n:"제1차 임시회의",d:"2026. 12. 12.",plan:"https://drive.google.com/file/d/17xqo_uEsjQ_RVEL6mAGtzTF-MVziVxve/view",min:"https://drive.google.com/file/d/17rANClzrraTR2E6EBWd_KoiLW_1qS7yW/view"},
+ {n:"제2차 임시회의",d:"2026. 12. 16.",plan:"https://drive.google.com/file/d/1zfpdxC7ckummS5Vo0Z-4x1eVFRFcmjhH/view",min:"https://drive.google.com/file/d/1AXSJ1ZVu6ORVT8xToMPAQi8Vw5IkwQeX/view"}];
+// MEETINGS:END
+const ext='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
+const lk=(u,t)=>u?`<a class="doc" href="${esc(u)}" rel="noopener">${t}${ext}</a>`:'<span class="na">준비 중</span>';
+const logHtml=b=>b.drive?`<div class="log live"><h3>${esc(b.rec)}</h3><p class="note">회의안과 속기록은 운영위원회 드라이브의 원본으로 연결됩니다.</p><table><thead><tr><th>회의</th><th class="dc">일자</th><th>회의안</th><th>속기록</th></tr></thead><tbody>${[...meetings].reverse().map(m=>`<tr><td><b>${esc(m.n)}</b><small class="md">${esc(m.d)}</small></td><td class="dc">${esc(m.d)}</td><td>${lk(m.plan,'보기')}</td><td>${lk(m.min,'보기')}</td></tr>`).join('')}</tbody></table><a class="maplink allm" href="${esc(b.drive)}" rel="noopener">운영위원회 드라이브 전체 보기${ext}</a></div>`:`<div class="log"><h3>${esc(b.rec)}</h3><p class="note">기록이 공개되면 이 표에 날짜와 안건, 결과가 정리됩니다. 아래는 표시 형식입니다.</p><table><thead><tr><th>차수</th><th>날짜</th><th>주요 안건</th><th>결과</th></tr></thead><tbody><tr><td>제1차</td><td>공개 예정</td><td>—</td><td>—</td></tr></tbody></table></div>`;
+const bodies=[
+ {name:"운영위원회",lead:"학생대표자회의가 권한을 위임한 상설 의결기구입니다.",
+  facts:[["구성","학생회장단, 각 학부·과·반 학생회장단"],["의장","보건과학대학 학생회장"],["정기회의","매주 1회 (학생회실)"],["임시회의","의장 또는 위원 5분의 1, 회원 20명 연서로 소집"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
+  powers:["집행위원회 관련 사항","특별기구 인준 요청","선거관리위원회 구성","재정 관련 사항","회칙 개정안·세칙안 발의","대외 협의 동의","학생대표자회의 소집 요구"],
+  cite:"학생회칙 제80조–제99조",rec:"운영위원회 회의록",drive:"https://drive.google.com/drive/folders/18kp_q0h_ion6yMdL-y-lMkRU4i-6Bpwf"},
+ {name:"학생대표자회의",lead:"학생총회 다음의 최고의결기구로, 매 학기 1회 열립니다.",
+  facts:[["대의원","학생회장단, 학부·과·반 학생회장단과 학년 대표, 동아리 회장"],["의장","보건과학대학 학생회장"],["자료집","회의 3일 전까지 배포"],["의결","재적 과반수 출석, 출석 과반수 찬성"]],
+  powers:["집행위원회 예산안·결산 승인","회칙 개정, 세칙 제정·개정","감사","징계","특별기구 인준","학생회장단 사퇴 허가·탄핵"],
+  cite:"학생회칙 제48조–제79조",rec:"학생대표자회의 회의록"},
+ {name:"예·결산특별위원회",lead:"학생회비 예산안과 결산을 심의하는 특별위원회입니다.",
+  facts:[["위원장","운영위원회 인준 후 학생대표자회의 사후 인준"],["상반기","4·1분기 결산, 2·3분기 예산안"],["하반기","2·3분기 결산, 4·1분기 예산안"],["제출","개의 2일 전까지 예산안·결산 제출"],["부결 시","학생대표자회의에서 다시 심의"]],
+  powers:["학생회비 사용 기구 예산안·결산 심의·인준","학부·과·반 학생회 예산안·결산 심의","집행위원회 예산안·결산 사전 심의","결과를 학생대표자회의에 보고"],
+  cite:"학생회칙 제60조, 제168조",rec:"예·결산 심의 결과"}];
+const drawBody=i=>{const b=bodies[i];$('bodyTitle').textContent=b.name;
+ $('body').innerHTML=`<div class="bgrid"><div class="bcard"><p class="lead2">${esc(b.lead)}</p><dl class="facts">${b.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="powers">${b.powers.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="cite">${esc(b.cite)}</p></div>${logHtml(b)}</div>`;
+ document.querySelectorAll('.bodies button').forEach(x=>{const on=x.dataset.b==String(i);x.setAttribute('aria-selected',on);x.setAttribute('aria-pressed',on)})};
+document.querySelectorAll('.bodies button').forEach(x=>x.addEventListener('click',()=>drawBody(+x.dataset.b)));
+drawBody(0);
+
+const dlg=$('viewer'),sl=$('slides'),tr=$('track');
+let idx=0,cur=[];
+const upd=()=>{tr.style.transform=`translateX(${-idx*100}%)`;$('vcount').textContent=`${idx+1} / ${cur.length}`;$('vprev').disabled=idx===0;$('vnext').disabled=idx===cur.length-1};
+const go=i=>{idx=Math.max(0,Math.min(cur.length-1,i));upd()};
+const open=k=>{if(!sets[k])return;cur=imgs(k);idx=0;$('vtitle').textContent=sets[k].t;tr.innerHTML=cur.map((s,i)=>`<img src="${s}" alt="${esc(sets[k].t)} ${i+1}장" draggable="false">`).join('');upd();document.documentElement.classList.add('lock');try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}sl.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+$('vclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('vprev').addEventListener('click',()=>go(idx-1));
+$('vnext').addEventListener('click',()=>go(idx+1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}});
+let sx=null;
+sl.addEventListener('pointerdown',e=>{sx=e.clientX});
+sl.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)go(idx+(d<0?1:-1));else if(e.pointerType==='mouse'){const r=sl.getBoundingClientRect();go(idx+(e.clientX>r.left+r.width/2?1:-1))}});
+sl.addEventListener('pointercancel',()=>{sx=null});
+
+const pages=['home','about','events','archive','council','manifesto','ambassador'];
+const route=()=>{const h=location.hash.slice(1);const pg=pages.includes(h)?h:'home';
+ document.body.classList.toggle('home',pg==='home');
+ document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('on',el.dataset.page===pg));
+ document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ const t=document.querySelector(`[data-page="${pg}"] h2, [data-page="${pg}"] h1`);document.title=(pg==='home'?'':(t?t.textContent+' · ':''))+'보건과학대학 학생회 ON:溫'};
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<script>
+(()=>{const nav=document.querySelector('nav'),b=nav.querySelector('.menu');
+const set=o=>{nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')};
+b.addEventListener('click',()=>set(!nav.classList.contains('open')));
+nav.querySelectorAll('.links a,.brand').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('hashchange',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);b.focus()}})})();
+</script>
+</body>
+</html>
