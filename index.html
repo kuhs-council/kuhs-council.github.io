@@ -317,6 +317,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
 .sg-cats button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff4e6}
 .sg-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
 .sg-msg{min-height:1.4em;margin:0;font-size:14px;color:#9a4a2a}
+.sg-help{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}.sg-help a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .sg-msg.ok{color:var(--mute)}
 .sg-list{list-style:none;margin:12px 0 0;padding:0}
 .sg-list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(230,210,184,.45);font-size:14.5px;line-height:1.55}
@@ -496,6 +497,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
           <label class="sg-l" for="sgSid">학번</label>
           <div class="sg-row"><input id="sgSid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예: 2024123456" required><button class="btn solid" type="submit">확인</button></div>
           <p class="sg-msg" id="sgVmsg" role="status" aria-live="polite"></p>
+          <p class="sg-help">보건과학대학 학우인데도 학번이 조회되지 않는다면 학생회 인스타그램 <a href="https://www.instagram.com/koreaunivhs_on/" rel="noopener">@koreaunivhs_on</a> 또는 이메일 <a href="mailto:koreaunivhs.on@gmail.com">koreaunivhs.on@gmail.com</a>으로 연락해 주세요.</p>
         </form>
         <form id="sgWrite" class="sg-step" hidden novalidate>
           <b class="sg-t"><span class="sg-n">2</span>건의 작성 <span class="sg-ok">인증 완료</span></b>
