@@ -245,6 +245,8 @@ dialog::backdrop{background:rgba(40,24,16,.72)}
 .vclose{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:26px;border-radius:50%;color:#fff}
 .vclose:focus-visible{outline:3px solid var(--peach)}
 .slides{overflow:hidden;border-radius:var(--r);background:var(--cream);touch-action:pan-y}
+/* Apple-style continuous corners */
+.sq,.slides,.card,.box,.notice,.leaders div,.bureau,.bcard,.steps-wrap,.flow li,.log,.big div,.area,.acts4 div,.search,.cats button{-webkit-mask-box-image:url(assets/squircle.svg) 30 / 30px stretch;mask-border:url(assets/squircle.svg) 30 fill / 30px stretch}
 .slides:focus,.slides:focus-visible,dialog:focus,dialog:focus-visible{outline:none}
 .track{display:flex;transition:transform .3s ease}
 .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;user-select:none;-webkit-user-drag:none}
