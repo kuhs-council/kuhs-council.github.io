@@ -304,7 +304,9 @@ body.home footer{border-top-color:#ead9bf}
 .brand .lock.on img,footer .lock.on img{width:38px;height:38px}
 .hero .lock{font-size:16px;margin-bottom:6px}
 footer .logos{flex-wrap:wrap;gap:18px 32px}
-footer .copyrow{position:relative;max-width:1240px;margin:0 auto}footer .copyrow .credit{position:absolute;right:0;bottom:2px}
+footer .copyrow{position:relative;max-width:1240px;margin:0 auto}footer .copyrow .fr{position:absolute;right:0;bottom:2px;display:flex;align-items:center;gap:14px}
+footer .visits{font-family:var(--sans);font-size:10.5px;color:var(--mute);opacity:.55;letter-spacing:.02em;white-space:nowrap}footer .visits[hidden]{display:none}
+@media(max-width:780px){footer .copyrow .fr{position:static;justify-content:center;margin-top:8px}}
 footer .credit{display:inline-block;position:relative;font-family:var(--sans);font-size:10.5px;color:var(--mute);opacity:.55;vertical-align:middle}
 footer .credit summary{cursor:pointer;list-style:none}footer .credit summary::-webkit-details-marker{display:none}
 footer .credit[open]{opacity:1}footer .credit span{position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--mute);box-shadow:0 6px 20px -8px rgba(185,113,74,.3)}
@@ -556,7 +558,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
     <div><b>찾아오는 길</b><ul><li><strong>보건과학대학</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">고려대학교 서울캠퍼스 하나과학관 B동</a></li><li style="margin-top:8px"><strong>학생회실</strong><br><a href="https://naver.me/GJZYf3tJ" rel="noopener">하나과학관 B동 B101호</a></li><li style="margin-top:8px"><a class="maplink" href="https://naver.me/GJZYf3tJ" rel="noopener">지도에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></li></ul></div>
     <div><b>소통 창구</b><ul><li><strong>인스타그램</strong><br><a href="https://www.instagram.com/koreaunivhs_on/" rel="noopener">@koreaunivhs_on</a></li><li style="margin-top:8px"><strong>이메일</strong><br><a href="mailto:koreaunivhs.on@gmail.com">koreaunivhs.on@gmail.com</a></li></ul></div>
   </div>
-  <div class="copyrow"><p class="copy">고려대학교 보건과학대학 제18대 학생회 [ON:溫]</p><details class="credit"><summary>Credits</summary><span>글꼴: KMU 성곡(국민대학교, CC BY-ND)</span></details></div>
+  <div class="copyrow"><p class="copy">고려대학교 보건과학대학 제18대 학생회 [ON:溫]</p><div class="fr"><span class="visits" id="visits" hidden></span><details class="credit"><summary>Credits</summary><span>글꼴: KMU 성곡(국민대학교, CC BY-ND)</span></details></div></div>
 </footer>
 
 <dialog id="viewer" aria-label="카드뉴스 보기">
@@ -718,6 +720,8 @@ const SUGGEST_API='https://script.google.com/macros/s/AKfycbzaK6B7d4-XRq1mYdu8mg
  $('sgCat').innerHTML=cats.map(c=>`<button type="button" role="radio" aria-checked="${c===cat}">${c}</button>`).join('');
  $('sgCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$('sgCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))});
  const call=async d=>{const r=await fetch(SUGGEST_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()};
+(()=>{const v=$('visits');if(!v||location.protocol==='file:')return;const day=new Date(Date.now()+324e5).toISOString().slice(0,10);let c=false;try{c=localStorage.getItem('on_vday')!==day}catch(_){}
+ call({action:'visit',count:c}).then(r=>{if(!r||!r.ok)return;try{if(c)localStorage.setItem('on_vday',day)}catch(_){}const f=n=>Number(n).toLocaleString('ko-KR');v.textContent=`TODAY ${f(r.today)} · TOTAL ${f(r.total)}`;v.hidden=false}).catch(()=>{})})();
  const busy=(f,on)=>f.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent='확인 중…'}else if(b.dataset.t)b.textContent=b.dataset.t});
  $('sgSid').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
  $('sgVerify').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,sid=$('sgSid').value.trim();if(sid.length<7){$('sgVmsg').textContent='학번을 정확히 입력해 주세요.';return}
