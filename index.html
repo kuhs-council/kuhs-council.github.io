@@ -230,7 +230,9 @@ footer{border-top:1px solid var(--line)}
 footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
 footer strong{font-weight:700}
 footer .logos{display:flex;align-items:center;gap:14px}
-footer .in>div>b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e6d2b8}
+footer .in>div>b{display:flex;align-items:flex-end;min-height:49px;font-family:var(--serif);font-size:17px;line-height:1.2;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e6d2b8}
+footer .in>div>b.fhead{font-weight:400}
+footer .logos{margin-top:2px}
 footer p,footer li{font-size:14px;line-height:1.9}
 footer ul{list-style:none;margin:0;padding:0}
 footer a{text-decoration:none}.maplink{font-weight:700;display:inline-flex;align-items:center;gap:5px}.maplink svg{width:15px;height:15px;flex:none}footer a:hover{text-decoration:underline}
@@ -457,7 +459,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
 <footer class="band">
   <div class="in">
     <div>
-      <div class="logos"><span class="lock on"><img src="assets/on.png" alt="ON:溫 로고"><span><b>고려대학교 보건과학대학</b><b>제18대 학생회 [ON:溫]</b></span></span><a class="lock hs" href="https://chs.korea.ac.kr/main/main.html" rel="noopener" title="고려대학교 보건과학대학 홈페이지"><img src="assets/shield.png" alt="보건과학대학 방패 로고"><span><b>고려대학교 보건과학대학</b><small>Korea University<br>College of Health Science</small></span></a></div>
+      <b class="fhead"><span class="lock on"><img src="assets/on.png" alt="ON:溫 로고"><span><b>고려대학교 보건과학대학</b><b>제18대 학생회 [ON:溫]</b></span></span></b><div class="logos"><a class="lock hs" href="https://chs.korea.ac.kr/main/main.html" rel="noopener" title="고려대학교 보건과학대학 홈페이지"><img src="assets/shield.png" alt="보건과학대학 방패 로고"><span><b>고려대학교 보건과학대학</b><small>Korea University<br>College of Health Science</small></span></a></div>
       <p class="chslink"><a class="maplink" href="https://chs.korea.ac.kr/main/main.html" rel="noopener">보건과학대학 홈페이지 바로가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a></p>
     </div>
     <div><b>바로가기</b><ul><li><a href="#about">학생회 소개</a></li><li><a href="#events">단과대학 행사</a></li><li><a href="#archive">자료집 공개</a></li><li><a href="#council">의결기구</a></li><li><a href="#manifesto">매니페스토</a></li><li><a href="#ambassador">홍보대사</a></li></ul></div>
