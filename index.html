@@ -323,9 +323,9 @@ footer .logos{flex-direction:column;align-items:flex-start}
 .sg-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--peach);font-size:14px}
 .sg-ok{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(252,232,218,.95),rgba(250,222,204,.6));border:1px solid rgba(255,255,255,.75)}
 .sg-l{font-size:14px;font-weight:500;color:var(--mute);margin-top:6px}
-.sg input,.sg textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;box-sizing:border-box}
+.sg input,.sg textarea,.sg-board input{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;box-sizing:border-box}
 .sg textarea{resize:vertical;min-height:160px;line-height:1.6}
-.sg input:focus,.sg textarea:focus{outline:2px solid var(--peach-2);outline-offset:1px;border-color:transparent}
+.sg input:focus,.sg textarea:focus,.sg-board input:focus{outline:2px solid var(--peach-2);outline-offset:1px;border-color:transparent}
 .sg-row{display:flex;gap:8px}.sg-row input{flex:1;min-width:0}
 .sg-cats{display:flex;flex-wrap:wrap;gap:8px}
 .sg-cats button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
@@ -348,6 +348,13 @@ footer .logos{flex-direction:column;align-items:flex-start}
 .sg-posts .ans{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
 .sg-posts .ans b{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:2px}
 .sg-posts .empty{font-size:14px;color:var(--mute)}
+.sg-posts .pv-h{all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box}
+.sg-posts .pv-h:focus-visible{outline:2px solid var(--peach-2);outline-offset:4px;border-radius:8px}
+.sg-posts .pv h3{color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px}.sg-posts .pv.open h3{color:var(--ink);font-weight:700}
+.sg-posts .lk{width:15px;height:15px;flex:none}
+.sg-posts .pv-b{margin-top:10px;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sg-posts .pv-b[hidden]{display:none}.sg-posts .pv-b .note{margin:0}.sg-posts .pv-b input{max-width:260px}
+.sg-posts .pvn{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;white-space:normal}
 .sg-list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(230,210,184,.45);font-size:14.5px;line-height:1.55}
 .sg-list li:first-child{border-top:0}
 .sg-list b{font-weight:500;color:var(--mute);font-size:14px}
@@ -545,7 +552,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
           <textarea id="sgBody" rows="7" maxlength="2000" required></textarea>
           <span class="sg-l" id="sgVisL">공개 설정</span>
           <div class="sg-cats" id="sgVis" role="radiogroup" aria-labelledby="sgVisL"><button type="button" role="radio" aria-checked="true" data-v="비공개">비공개</button><button type="button" role="radio" aria-checked="false" data-v="공개">공개</button></div>
-          <p class="note" id="sgVisNote">비공개 글은 학생회 관리자만 볼 수 있습니다.</p>
+          <p class="note" id="sgVisNote">비공개 글은 목록에 제목과 내용이 가려진 채 올라가고, 작성자와 관리자만 볼 수 있습니다.</p>
           <div class="sg-foot"><span class="note" id="sgCount">0 / 2000</span><button class="btn solid" type="submit">익명으로 보내기</button></div>
           <p class="sg-msg" id="sgWmsg" role="status" aria-live="polite"></p>
         </form>
@@ -556,14 +563,14 @@ footer .logos{flex-direction:column;align-items:flex-start}
         <ul class="sg-list">
           <li><b>익명 보장</b><span>건의에는 학번이나 이름이 남지 않습니다.</span></li>
           <li><b>학우 확인</b><span>보건과학대학 학번 명단과 대조합니다.</span></li>
-          <li><b>공개 설정</b><span>공개 글은 아래 목록에 익명으로 올라가고, 비공개 글은 학생회 관리자만 봅니다.</span></li>
+          <li><b>공개 설정</b><span>공개 글은 누구나 볼 수 있고, 비공개 글은 작성자와 관리자만 볼 수 있습니다.</span></li>
           <li><b>도배 방지</b><span>한 사람당 하루 3건까지 남길 수 있습니다.</span></li>
           <li><b>검토</b><span>권리복지국이 모든 건의를 읽고 담당 국서와 함께 처리합니다.</span></li>
         </ul>
       </div>
     </div>
     <div class="box sg-board" id="sgBoardWrap" hidden>
-      <div class="sg-bh"><b class="sg-t">공개 건의</b><span class="note">작성자가 공개를 선택한 건의만 보입니다.</span></div>
+      <div class="sg-bh"><b class="sg-t">건의 목록</b><span class="note">비공개 글은 작성자가 학번을 입력하면 열어 볼 수 있습니다.</span></div>
       <ul class="sg-posts" id="sgBoard"></ul>
     </div>
   </div>
@@ -740,7 +747,7 @@ const SUGGEST_API='https://script.google.com/macros/s/AKfycbzaK6B7d4-XRq1mYdu8mg
  step('sgVerify');
  $('sgCat').innerHTML=cats.map(c=>`<button type="button" role="radio" aria-checked="${c===cat}">${c}</button>`).join('');
  let vis='비공개';
- $('sgVis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vis=b.dataset.v;$('sgVis').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));$('sgVisNote').textContent=vis==='공개'?'공개 글은 아래 목록에 익명으로 올라가 누구나 볼 수 있습니다.':'비공개 글은 학생회 관리자만 볼 수 있습니다.'});
+ $('sgVis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vis=b.dataset.v;$('sgVis').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));$('sgVisNote').textContent=vis==='공개'?'공개 글은 아래 목록에 익명으로 올라가 누구나 볼 수 있습니다.':'비공개 글은 목록에 제목과 내용이 가려진 채 올라가고, 작성자와 관리자만 볼 수 있습니다.'});
  $('sgCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$('sgCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b))});
  const call=async d=>{const r=await fetch(SUGGEST_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()};
 (()=>{const v=$('visits');if(!v||location.protocol==='file:')return;const day=new Date(Date.now()+324e5).toISOString().slice(0,10);let c=false;try{c=localStorage.getItem('on_vday')!==day}catch(_){}
@@ -751,9 +758,17 @@ const SUGGEST_API='https://script.google.com/macros/s/AKfycbzaK6B7d4-XRq1mYdu8mg
   busy(f,true);$('sgVmsg').textContent='';try{const r=await call({action:'verify',sid});if(r.ok){token=r.token;$('sgSid').value='';step('sgWrite');$('sgBody').focus()}else $('sgVmsg').textContent=r.error||'확인하지 못했습니다.'}catch(_){$('sgVmsg').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
  $('sgBody').addEventListener('input',e=>{$('sgCount').textContent=e.target.value.length+' / 2000'});
  $('sgWrite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,content=$('sgBody').value.trim();if(content.length<5){$('sgWmsg').textContent='내용을 5자 이상 적어 주세요.';return}
-  busy(f,true);$('sgWmsg').textContent='';try{const r=await call({action:'submit',token,category:cat,visibility:vis,title:$('sgTitle').value.trim(),content});if(r.ok){if(vis==='공개')loadBoard();$('sgTitle').value='';$('sgBody').value='';$('sgCount').textContent='0 / 2000';step('sgDone')}else{$('sgWmsg').textContent=r.error||'보내지 못했습니다.';if(r.expired){token='';setTimeout(()=>step('sgVerify'),1500)}}}catch(_){$('sgWmsg').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
- const loadBoard=()=>call({action:'list'}).then(r=>{if(!r||!r.ok)return;const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('sgBoard').innerHTML=r.items.length?r.items.map(x=>`<li><div class="pm"><span class="pc">${e(x.c)}</span><span>${e(x.d)}</span><span class="ps">${e(x.s)}</span></div>${x.t?`<h3>${e(x.t)}</h3>`:''}<p>${e(x.b)}</p>${x.a?`<div class="ans"><b>학생회 답변</b>${e(x.a)}</div>`:''}</li>`).join(''):'<li class="empty">아직 공개된 건의가 없습니다.</li>';$('sgBoardWrap').hidden=false}).catch(()=>{});
+  busy(f,true);$('sgWmsg').textContent='';try{const r=await call({action:'submit',token,category:cat,visibility:vis,title:$('sgTitle').value.trim(),content});if(r.ok){loadBoard();$('sgTitle').value='';$('sgBody').value='';$('sgCount').textContent='0 / 2000';step('sgDone')}else{$('sgWmsg').textContent=r.error||'보내지 못했습니다.';if(r.expired){token='';setTimeout(()=>step('sgVerify'),1500)}}}catch(_){$('sgWmsg').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
+ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const lockI='<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+ const meta=x=>`<div class="pm"><span class="pc">${E(x.c)}</span><span>${E(x.d)}</span><span class="ps">${E(x.s)}</span></div>`;
+ const body=x=>`${x.t?`<h3>${E(x.t)}</h3>`:''}<p>${E(x.b)}</p>${x.a?`<div class="ans"><b>학생회 답변</b>${E(x.a)}</div>`:''}`;
+ const loadBoard=()=>call({action:'list'}).then(r=>{if(!r||!r.ok)return;
+  $('sgBoard').innerHTML=r.items.length?r.items.map(x=>x.p?`<li class="pv" data-id="${E(x.id)}"><button type="button" class="pv-h" aria-expanded="false">${meta(x)}<h3>${lockI}비공개 글입니다.</h3></button><div class="pv-b" hidden><p class="note">비공개 글입니다. 작성자와 관리자만 볼 수 있습니다.</p>${x.id?`<form class="sg-row" novalidate><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="작성자 학번" aria-label="작성자 학번"><button class="btn solid" type="submit">보기</button></form><p class="sg-msg" role="status" aria-live="polite"></p>`:''}</div></li>`:`<li>${meta(x)}${body(x)}</li>`).join(''):'<li class="empty">아직 올라온 건의가 없습니다.</li>';$('sgBoardWrap').hidden=false}).catch(()=>{});
+ $('sgBoard').addEventListener('click',e=>{const h=e.target.closest('.pv-h');if(!h)return;const b=h.nextElementSibling,o=h.getAttribute('aria-expanded')==='true';h.setAttribute('aria-expanded',!o);b.hidden=o;if(!o){const i=b.querySelector('input');if(i)i.focus()}});
+ $('sgBoard').addEventListener('input',e=>{if(e.target.matches('.pv input'))e.target.value=e.target.value.replace(/\D/g,'')});
+ $('sgBoard').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,li=f.closest('.pv'),m=li.querySelector('.sg-msg'),sid=f.querySelector('input').value.trim();if(sid.length<7){m.textContent='학번을 정확히 입력해 주세요.';return}
+  busy(f,true);m.textContent='';try{const r=await call({action:'view',id:li.dataset.id,sid});if(r.ok){li.classList.add('open');li.innerHTML=`${li.querySelector('.pm').outerHTML}${body(r)}<p class="note pvn">${lockI}비공개 글입니다. 작성자 확인으로 열렸습니다.</p>`}else m.textContent=r.error||'확인하지 못했습니다.'}catch(_){m.textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'}busy(f,false)});
  if(location.protocol!=='file:')loadBoard();
  $('sgMore').addEventListener('click',()=>{step('sgWrite');$('sgBody').focus()});
 })();
