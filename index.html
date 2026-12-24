@@ -645,7 +645,7 @@ drawEv('all');
 
 const docs=[
  ...Object.entries(sets).map(([k,s])=>({c:"카드뉴스",t:s.t,m:`${s.by}${s.d?' · '+s.d:''} · ${s.n}장`,k,dt:s.d?+s.d.replace(/\D/g,'').replace(/^(\d{4})(\d)(\d{1,2})$/,'$10$2$3').replace(/^(\d{6})(\d)$/,'$10$2'):0})),
- {c:"회의록",t:"운영위원회 회의안·속기록",m:"매주 갱신",href:"#council",th:"thumbs/council-latest.jpg?v=261216",dt:20261216},
+ {c:"회의록",t:"운영위원회 회의안·속기록",m:"매주 갱신",href:"#council",th:"thumbs/council-latest.jpg?v=261224",dt:20261224},
  {c:"회의록",t:"학생대표자회의 회의록",m:"공개 예정"},
  {c:"예·결산",t:"2026년 학생회비 예·결산 보고",m:"공개 예정"},
  {c:"사업 보고",t:"국서별 사업 결과 보고서",m:"공개 예정"},
@@ -692,7 +692,8 @@ $('areas').innerHTML=areas.map(x=>`<div class="area"><h3>${esc(x.a)}<em>${x.item
 const meetings=[
  {n:"제1차 정기회의",d:"2026. 12. 10.",plan:"https://drive.google.com/file/d/1chVh-5Qp8I7ycLdS0ZsEcjeoV1X6Jr-X/view",min:"https://drive.google.com/file/d/1l_q4bTegNQnSoAF8HSu5o8FoQPaHJhKo/view"},
  {n:"제1차 임시회의",d:"2026. 12. 12.",plan:"https://drive.google.com/file/d/17xqo_uEsjQ_RVEL6mAGtzTF-MVziVxve/view",min:"https://drive.google.com/file/d/17rANClzrraTR2E6EBWd_KoiLW_1qS7yW/view"},
- {n:"제2차 임시회의",d:"2026. 12. 16.",plan:"https://drive.google.com/file/d/1zfpdxC7ckummS5Vo0Z-4x1eVFRFcmjhH/view",min:"https://drive.google.com/file/d/1AXSJ1ZVu6ORVT8xToMPAQi8Vw5IkwQeX/view"}];
+ {n:"제2차 임시회의",d:"2026. 12. 16.",plan:"https://drive.google.com/file/d/1zfpdxC7ckummS5Vo0Z-4x1eVFRFcmjhH/view",min:"https://drive.google.com/file/d/1AXSJ1ZVu6ORVT8xToMPAQi8Vw5IkwQeX/view"},
+ {n:"제2차 정기회의",d:"2026. 12. 24.",plan:"https://drive.google.com/file/d/1lgYTABHQjZnmJgf5DCADTf2UCLbfVopw/view",min:"https://drive.google.com/file/d/1KGugakkhyYsBAEgSJE30rvnFR7b7Z3Lg/view"}];
 // MEETINGS:END
 const ext='<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
 const lk=(u,t)=>u?`<a class="doc" href="${esc(u)}" rel="noopener">${t}${ext}</a>`:'<span class="na">준비 중</span>';
