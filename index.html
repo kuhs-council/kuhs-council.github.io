@@ -218,6 +218,11 @@ dd{margin:0}
 .big b{display:block;font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.1}
 
 .big span{font-size:14px;color:var(--mute)}
+.pstat{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.pstat li{display:flex;align-items:center;gap:8px;font-size:14px}
+.pstat .pdate{margin-left:auto;color:var(--mute)}
+.st.part{background:var(--cream);border-color:var(--peach)}
+.st.done{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
 .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
 .area{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
 .area h3{font-family:var(--sans);font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -501,6 +506,7 @@ footer .logos{flex-direction:column;align-items:flex-start}
     <div class="rule">매니페스토 위원회</div>
     <div class="head"><h2>매니페스토 위원회</h2><p>정책자료집의 공약을 분야별로 정리하고 이행 여부를 점검합니다.</p></div>
     <div class="big" id="big"></div>
+    <ul class="pstat" id="pstat" aria-label="공약 이행 상태별 개수"></ul>
     <div class="areas" id="areas"></div>
       </div>
 </section>
@@ -663,30 +669,35 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('q').addEventListener('input',drawDocs);
 drawCats();drawDocs();
 
+// 공약별 상태: 각 공약 끝의 "점검 전"을 아래 다섯 가지 중 하나로 바꾸면 화면과 집계에 반영됩니다.
+const pledgeStates={"점검 전":"soon","추진 중":"go","일부 이행":"part","이행 완료":"done","미이행":"past"};
+const pledgeChecked=""; // 점검 기준일. 예: "2027. 3. 5." (비워 두면 표시하지 않음)
 const areas=[
  {a:"문화·기획",items:[
-  ["연합 단과대 체육대회","경기 참여자뿐 아니라 모든 학우가 함께 즐기는 보건과학대학 대표 행사를 만듭니다."],
-  ["소모임·동아리 활동 장려 및 지원 확대","작은 소모임에서 시작해 학부와 학번을 넘어 함께 활동하는 보건과학대학을 만듭니다."],
-  ["보과대 굿즈 제작 및 상징물 공모전","학우들이 직접 만들고 쓰는 상징으로 보건과학대학의 정체성과 소속감을 높입니다."]]},
+  ["연합 단과대 체육대회","경기 참여자뿐 아니라 모든 학우가 함께 즐기는 보건과학대학 대표 행사를 만듭니다.","점검 전"],
+  ["소모임·동아리 활동 장려 및 지원 확대","작은 소모임에서 시작해 학부와 학번을 넘어 함께 활동하는 보건과학대학을 만듭니다.","점검 전"],
+  ["보과대 굿즈 제작 및 상징물 공모전","학우들이 직접 만들고 쓰는 상징으로 보건과학대학의 정체성과 소속감을 높입니다.","점검 전"]]},
  {a:"권리·복지",items:[
-  ["하나과학관 환경 개선 사업","작은 불편부터 하나씩 해결해 학우들이 매일 쓰는 하나과학관을 더 쾌적하게 만듭니다."],
-  ["하나과학관 냉난방 부분 개별화 및 가동 연장","공간과 시간에 구애받지 않고 쾌적한 환경에서 공부할 수 있게 합니다."],
-  ["학장–학생 정례 소통간담회","학우들의 목소리가 학교 운영에 직접 전달되고 실제 개선으로 이어지게 합니다."],
-  ["외국인 학우 교류 활성화","외국인 학우가 대학 생활에 어려움 없이 적응하고 함께 어울릴 수 있게 돕습니다."]]},
+  ["하나과학관 환경 개선 사업","작은 불편부터 하나씩 해결해 학우들이 매일 쓰는 하나과학관을 더 쾌적하게 만듭니다.","점검 전"],
+  ["하나과학관 냉난방 부분 개별화 및 가동 연장","공간과 시간에 구애받지 않고 쾌적한 환경에서 공부할 수 있게 합니다.","점검 전"],
+  ["학장–학생 정례 소통간담회","학우들의 목소리가 학교 운영에 직접 전달되고 실제 개선으로 이어지게 합니다.","점검 전"],
+  ["외국인 학우 교류 활성화","외국인 학우가 대학 생활에 어려움 없이 적응하고 함께 어울릴 수 있게 돕습니다.","점검 전"]]},
  {a:"홍보·소통",items:[
-  ["보건과학대학 공식 홍보대사","보건과학대학을 꾸준히 알릴 수 있는 공식 홍보 체계를 만듭니다."],
-  ["매니페스토 위원회 설치","선거에서의 약속이 임기 중에도 지켜지도록 독립적인 공약 점검 체계를 마련합니다."],
-  ["하나과학관 학생 자유 게시판 설치 확대","학우들이 자유롭게 의견을 나누고 활동을 알릴 수 있는 열린 소통 공간을 넓힙니다."]]},
+  ["보건과학대학 공식 홍보대사","보건과학대학을 꾸준히 알릴 수 있는 공식 홍보 체계를 만듭니다.","점검 전"],
+  ["매니페스토 위원회 설치","선거에서의 약속이 임기 중에도 지켜지도록 독립적인 공약 점검 체계를 마련합니다.","점검 전"],
+  ["하나과학관 학생 자유 게시판 설치 확대","학우들이 자유롭게 의견을 나누고 활동을 알릴 수 있는 열린 소통 공간을 넓힙니다.","점검 전"]]},
  {a:"학업·지원",items:[
-  ["기업·대학원–학부 참여형 연계 프로그램","학우들이 연구실과 산업 현장을 직접 경험할 기회를 넓힙니다."],
-  ["보건과학대학 연합 학술제","4개 학부의 전공이 하나로 어우러지는 학술 교류의 장을 엽니다."],
-  ["보건과학대학 연구실 정보망 구축","흩어진 연구실 정보를 한데 모아 관심 분야 연구에 쉽게 다가가게 합니다."]]},
+  ["기업·대학원–학부 참여형 연계 프로그램","학우들이 연구실과 산업 현장을 직접 경험할 기회를 넓힙니다.","점검 전"],
+  ["보건과학대학 연합 학술제","4개 학부의 전공이 하나로 어우러지는 학술 교류의 장을 엽니다.","점검 전"],
+  ["보건과학대학 연구실 정보망 구축","흩어진 연구실 정보를 한데 모아 관심 분야 연구에 쉽게 다가가게 합니다.","점검 전"]]},
  {a:"재정·사무",items:[
-  ["학생회비 사용 가이드북 제작 및 배포","학생회비가 어디에 어떻게 쓰이는지 누구나 이해하기 쉬운 안내서를 만듭니다."],
-  ["수요 기반 안암 상권 제휴","학우들이 실제로 이용하고 혜택을 체감할 수 있는 제휴를 맺습니다."]]}];
+  ["학생회비 사용 가이드북 제작 및 배포","학생회비가 어디에 어떻게 쓰이는지 누구나 이해하기 쉬운 안내서를 만듭니다.","점검 전"],
+  ["수요 기반 안암 상권 제휴","학우들이 실제로 이용하고 혜택을 체감할 수 있는 제휴를 맺습니다.","점검 전"]]}];
 const total=areas.reduce((n,x)=>n+x.items.length,0);
 $('big').innerHTML=[[total+'개','공약'],[areas.length+'개','분야']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
-$('areas').innerHTML=areas.map(x=>`<div class="area"><h3>${esc(x.a)}<em>${x.items.length}개</em></h3><ol>${x.items.map(([t,d])=>`<li><b>${esc(t)}</b><p>${esc(d)}</p><span class="st soon">점검 전</span></li>`).join('')}</ol></div>`).join('');
+const stOf=s=>Object.hasOwn(pledgeStates,s)?s:"점검 전";
+$('pstat').innerHTML=Object.keys(pledgeStates).map(k=>[k,areas.reduce((n,x)=>n+x.items.filter(i=>stOf(i[2])===k).length,0)]).filter(([,n])=>n).map(([k,n])=>`<li><span class="st ${pledgeStates[k]}">${k}</span><b>${n}개</b></li>`).join('')+(pledgeChecked?`<li class="pdate">${esc(pledgeChecked)} 점검 기준</li>`:'');
+$('areas').innerHTML=areas.map(x=>`<div class="area"><h3>${esc(x.a)}<em>${x.items.length}개</em></h3><ol>${x.items.map(([t,d,s])=>`<li><b>${esc(t)}</b><p>${esc(d)}</p><span class="st ${pledgeStates[stOf(s)]}">${stOf(s)}</span></li>`).join('')}</ol></div>`).join('');
 
 // MEETINGS:START (운영위원회 드라이브에서 매주 갱신)
 const meetings=[
